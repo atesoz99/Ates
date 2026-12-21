@@ -1,0 +1,23 @@
+name: Vocab iOS typecheck
+on:
+  push:
+    paths:
+      - 'indir/Vocab-v102.zip'
+      - '.github/workflows/vocab-ios-typecheck.yml'
+permissions:
+  contents: read
+jobs:
+  ios-typecheck:
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: indir/Vocab-v102.zip
+          sparse-checkout-cone-mode: false
+      - name: Typecheck against the iOS Simulator SDK
+        shell: bash
+        run: |
+          ditto -x -k indir/Vocab-v102.zip "$RUNNER_TEMP/vocab"
+          xcrun --sdk iphonesimulator swiftc -swift-version 5 -typecheck -target arm64-apple-ios17.0-simulator "$RUNNER_TEMP/vocab/ContentView.swift"
