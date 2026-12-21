@@ -1,23 +1,44 @@
-name: Vocab iOS typecheck
-on:
-  push:
-    paths:
-      - 'indir/Vocab-v102.zip'
-      - '.github/workflows/vocab-ios-typecheck.yml'
-permissions:
-  contents: read
-jobs:
-  ios-typecheck:
-    runs-on: macos-15-intel
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 1
-          sparse-checkout: indir/Vocab-v102.zip
-          sparse-checkout-cone-mode: false
-      - name: Typecheck against the iOS Simulator SDK
-        shell: bash
-        run: |
-          ditto -x -k indir/Vocab-v102.zip "$RUNNER_TEMP/vocab"
-          xcrun --sdk iphonesimulator swiftc -swift-version 5 -typecheck -target arm64-apple-ios17.0-simulator "$RUNNER_TEMP/vocab/ContentView.swift"
+{
+  "name": "Vocab iOS keyboard test",
+  "on": {
+    "push": {
+      "paths": [
+        ".github/workflows/vocab-ios-typecheck.yml"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "jobs": {
+    "keyboard-simulator": {
+      "runs-on": "macos-15-intel",
+      "timeout-minutes": 20,
+      "steps": [
+        {
+          "uses": "actions/checkout@v4",
+          "with": {
+            "fetch-depth": 1,
+            "sparse-checkout": "indir/Vocab-v102.zip",
+            "sparse-checkout-cone-mode": false
+          }
+        },
+        {
+          "name": "Build and exercise keyboard dismissal on iOS Simulator",
+          "shell": "bash",
+          "run": "set -euo pipefail\ncommand -v xcodegen >/dev/null || brew install xcodegen\nmkdir -p \"$RUNNER_TEMP/keyboard-check/App\" \"$RUNNER_TEMP/keyboard-check/Tests\"\nditto -x -k indir/Vocab-v102.zip \"$RUNNER_TEMP/keyboard-check/App\"\npython3 - <<'PYFILES'\nimport os\nfrom pathlib import Path\nroot = Path(os.environ['RUNNER_TEMP']) / 'keyboard-check'\nfiles = {'App/KeyboardCheckApp.swift': 'import SwiftUI\\n@main struct KeyboardCheckApp: App {\\n    var body: some Scene { WindowGroup { ContentView() } }\\n}\\n', 'project.yml': \"name: VocabKeyboardCheck\\noptions:\\n  deploymentTarget:\\n    iOS: '17.0'\\nsettings:\\n  base:\\n    SWIFT_VERSION: '5.0'\\n    CODE_SIGNING_ALLOWED: NO\\ntargets:\\n  VocabKeyboardCheck:\\n    type: application\\n    platform: iOS\\n    sources:\\n      - App\\n    settings:\\n      base:\\n        PRODUCT_BUNDLE_IDENTIFIER: com.atesoz.vocab.keyboardcheck\\n        GENERATE_INFOPLIST_FILE: YES\\n        INFOPLIST_KEY_CFBundleDisplayName: VocabKeyboardCheck\\n        INFOPLIST_KEY_UILaunchScreen_Generation: YES\\n  VocabKeyboardCheckUITests:\\n    type: bundle.ui-testing\\n    platform: iOS\\n    sources:\\n      - Tests\\n    dependencies:\\n      - target: VocabKeyboardCheck\\n    settings:\\n      base:\\n        PRODUCT_BUNDLE_IDENTIFIER: com.atesoz.vocab.keyboardcheck.uitests\\n        GENERATE_INFOPLIST_FILE: YES\\n        TEST_TARGET_NAME: VocabKeyboardCheck\\nschemes:\\n  KeyboardCheck:\\n    build:\\n      targets:\\n        VocabKeyboardCheck: all\\n        VocabKeyboardCheckUITests: [test]\\n    test:\\n      targets:\\n        - VocabKeyboardCheckUITests\\n\", 'Tests/KeyboardTests.swift': 'import XCTest\\nfinal class KeyboardTests: XCTestCase {\\n    func testKeyboardDismissal() throws {\\n        continueAfterFailure = false\\n        let app = XCUIApplication()\\n        app.launchArguments = [\"-AppleLanguages\", \"(tr)\", \"-AppleLocale\", \"tr_TR\"]\\n        app.launch()\\n        XCTAssertTrue(app.webViews.firstMatch.waitForExistence(timeout: 30))\\n        let search = app.webViews.buttons.matching(NSPredicate(format: \"label IN %@\", [\"Arama\", \"Search\"])).firstMatch\\n        XCTAssertTrue(search.waitForExistence(timeout: 15))\\n        search.tap()\\n        let field = app.webViews.textFields.firstMatch\\n        XCTAssertTrue(field.waitForExistence(timeout: 10))\\n        let originalY = search.frame.minY\\n        screenshot(app, \"search-before\")\\n        for cycle in 0..<3 {\\n            field.tap()\\n            XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 10))\\n            let done = app.buttons.matching(NSPredicate(format: \"label IN %@\", [\"Done\", \"Bitti\", \"Tamam\", \"Hide keyboard\", \"Dismiss keyboard\"])).firstMatch\\n            XCTAssertTrue(done.waitForExistence(timeout: 5), app.debugDescription)\\n            done.tap()\\n            let gone = NSPredicate(format: \"exists == false\")\\n            expectation(for: gone, evaluatedWith: app.keyboards.firstMatch)\\n            waitForExpectations(timeout: 10)\\n            screenshot(app, \"search-dismiss-\\\\(cycle)\")\\n            let visible = NSPredicate(format: \"hittable == true\")\\n            expectation(for: visible, evaluatedWith: search)\\n            waitForExpectations(timeout: 10)\\n            for sample in 0..<8 {\\n                let y = search.frame.minY\\n                print(\"NAV_FRAME cycle=\\\\(cycle) sample=\\\\(sample) baseline=\\\\(originalY) current=\\\\(y)\")\\n                XCTAssertEqual(y, originalY, accuracy: 2)\\n                Thread.sleep(forTimeInterval: 0.08)\\n            }\\n            screenshot(app, \"search-settled-\\\\(cycle)\")\\n        }\\n        let plus = app.webViews.buttons.matching(NSPredicate(format: \"label IN %@\", [\"Ekle\", \"Add\"])).firstMatch\\n        plus.tap()\\n        let word = app.webViews.textFields.firstMatch\\n        XCTAssertTrue(word.waitForExistence(timeout: 10))\\n        word.tap()\\n        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 10))\\n        let done = app.buttons.matching(NSPredicate(format: \"label IN %@\", [\"Done\", \"Bitti\", \"Tamam\", \"Hide keyboard\", \"Dismiss keyboard\"])).firstMatch\\n        XCTAssertTrue(done.waitForExistence(timeout: 5))\\n        done.tap()\\n        expectation(for: NSPredicate(format: \"exists == false\"), evaluatedWith: app.keyboards.firstMatch)\\n        waitForExpectations(timeout: 10)\\n        screenshot(app, \"word-dismissed\")\\n        Thread.sleep(forTimeInterval: 0.5)\\n        screenshot(app, \"word-settled\")\\n    }\\n    private func screenshot(_ app: XCUIApplication, _ name: String) {\\n        let item = XCTAttachment(screenshot: app.screenshot())\\n        item.name = name\\n        item.lifetime = .keepAlways\\n        add(item)\\n    }\\n}\\n'}\nfor name, content in files.items():\n    (root / name).write_text(content)\nPYFILES\ncd \"$RUNNER_TEMP/keyboard-check\"\nxcodegen generate\ndefaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false\nxcrun simctl list devices available -j > devices.json\nDEVICE_ID=$(python3 - <<'PYDEVICE'\nimport json\nx=json.load(open('devices.json'))\nphones=[d for runtime, devices in x['devices'].items() if 'iOS' in runtime for d in devices if d.get('isAvailable') and d['name'].startswith('iPhone')]\nprint(phones[0]['udid'])\nPYDEVICE\n)\nxcodebuild test -project VocabKeyboardCheck.xcodeproj -scheme KeyboardCheck -destination \"platform=iOS Simulator,id=$DEVICE_ID\" -resultBundlePath \"$RUNNER_TEMP/VocabKeyboardCheck.xcresult\" CODE_SIGNING_ALLOWED=NO\n"
+        },
+        {
+          "name": "Save simulator test screenshots",
+          "if": "always()",
+          "uses": "actions/upload-artifact@v4",
+          "with": {
+            "name": "vocab-keyboard-result",
+            "path": "${{ runner.temp }}/VocabKeyboardCheck.xcresult",
+            "retention-days": 1
+          }
+        }
+      ]
+    }
+  }
+}
