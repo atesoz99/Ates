@@ -662,7 +662,7 @@ translatedUI["it"]["Bir set seç."]="Seleziona un set.";
 translatedUI["es"]["Bir set seç."]="Seleccione un conjunto.";
 
 
-function fitOtherAppName(){const label=$('dialog-body').querySelector('.other-app-link>span');if(!label)return;const style=getComputedStyle(label),ctx=document.createElement('canvas').getContext('2d');ctx.font=style.fontWeight+' 16px '+style.fontFamily;const max=Math.max(...['Hesap: Bütçe ve Portföy','Hesap: Budget & Portfolio'].map(s=>ctx.measureText(s).width));const available=label.getBoundingClientRect().width;label.style.fontSize=(Math.floor(Math.min(16,(available-1)*16/max)*10)/10)+'px'}
+function fitOtherAppName(){const label=$('dialog-body').querySelector('.other-apps:not(.other-platforms-panel) .other-app-link>span');if(!label)return;const style=getComputedStyle(label),ctx=document.createElement('canvas').getContext('2d');ctx.font=style.fontWeight+' 16px '+style.fontFamily;const max=Math.max(...['Hesap: Bütçe ve Portföy','Hesap: Budget & Portfolio'].map(s=>ctx.measureText(s).width));const available=label.getBoundingClientRect().width;label.style.fontSize=(Math.floor(Math.min(16,(available-1)*16/max)*10)/10)+'px'}
 const fitAppsMenuRender=renderDialog;
 renderDialog=function(){fitAppsMenuRender();if(dialog==='menu')fitOtherAppName()};
 window.addEventListener('resize',()=>{if(dialog==='menu')fitOtherAppName()});
@@ -934,7 +934,8 @@ for(const [code,w]of Object.entries(state.workspaces)){for(const word of w.words
 function modeOptions(mode){const extra=/^\d+$/.test(String(mode))&&Number(mode)>5?[[String(mode),String(mode)]]:[];return [...extra,['1','1'],['2','2'],['3','3'],['4','4'],['5','5'],['all',tr('Hepsi')],['none',tr('Gösterme')],['word-count',tr('Varolan Kelime Sayısı Kadar')]].map(([value,label])=>'<option value="'+value+'" '+(String(mode)===value?'selected':'')+'>'+esc(label)+'</option>').join('')}
 function exampleModePanel(mode,id){const heading='<label class="account-heading" for="'+id+'">'+tr('Kartta Görünen Cümle Sayısı')+'</label><select class="native-select" id="'+id+'">'+modeOptions(mode)+'</select>';if(id!=='default-example-mode')return '<div class="panel example-mode-panel">'+heading+'</div>';return '<div class="panel example-mode-panel sentence-settings-panel"><div class="sentence-settings-heading">'+heading+'</div><p class="note sentence-setting-description">'+tr('Bu seçim yalnızca yeni kartların başlangıç ayarıdır. Kaydedilmiş kartlarınızın cümle sayısı değişmez.')+'</p><label class="account-toggle apply-existing-row"><span>'+tr('Seçimimi önceden eklenmiş kartlarıma da uygula.')+'</span><input type="checkbox" id="apply-example-mode"></label>'+'</div>'}
 let appliedNoticeTimer=null;
-function showAppliedNotice(){const notice=$('toast');clearTimeout(appliedNoticeTimer);notice.textContent=tr('Uygulandı.');notice.classList.add('applied-notice');notice.hidden=false;appliedNoticeTimer=setTimeout(()=>{notice.hidden=true;notice.classList.remove('applied-notice')},2000)}
+function showMenuNotice(message){const notice=$('toast');clearTimeout(appliedNoticeTimer);notice.textContent=message;notice.classList.add('applied-notice');notice.hidden=false;appliedNoticeTimer=setTimeout(()=>{notice.hidden=true;notice.classList.remove('applied-notice')},2000)}
+function showAppliedNotice(){showMenuNotice(tr('Uygulandı.'))}
 const preferenceLabels=['Asıl ve ilgili kelimelerin karşısında tek karşılık varsa bu kelimeler eş anlamlı kabul edilir.','Asıl ve ilgili kelimelerden karşılıkları tamamen aynı olanların karşılığını bir kere yazılır.'];
 const renderDialogBefore179=renderDialog;
 renderDialog=function(){renderDialogBefore179();if(dialog==='menu'){const theme=document.querySelector('.theme-select-section');if(!theme)return;theme.insertAdjacentHTML('beforebegin',exampleModePanel(state.defaultExampleMode,'default-example-mode'));theme.insertAdjacentHTML('afterend','<div class="panel word-preference-panel word-rules-info" role="note">'+preferenceLabels.map(label=>'<p>'+tr(label)+'</p>').join('')+'</div>')}};
@@ -1052,19 +1053,19 @@ render();
 
 (()=>{
 const url='https://vocabpersonaldictionary.pages.dev/';
+const siteLogo=document.getElementById('vocab-opening-mark')?.getAttribute('src')||'';
 const labels={
-tr:['Diğer Platformlar İçin','Linki kopyala','Linki paylaş','Link kopyalandı.','Link kopyalanamadı.','Link paylaşılamadı.'],
+tr:['Diğer Platformlar İçin','Linki kopyala.','Linki paylaş.','Kopyalandı.','Link kopyalanamadı.','Link paylaşılamadı.'],
 en:['For Other Platforms','Copy link','Share link','Link copied.','Could not copy the link.','Could not share the link.'],
 de:['Für andere Plattformen','Link kopieren','Link teilen','Link kopiert.','Link konnte nicht kopiert werden.','Link konnte nicht geteilt werden.'],
 fr:['Pour les autres plateformes','Copier le lien','Partager le lien','Lien copié.','Impossible de copier le lien.','Impossible de partager le lien.'],
 it:['Per altre piattaforme','Copia link','Condividi link','Link copiato.','Impossibile copiare il link.','Impossibile condividere il link.'],
 es:['Para otras plataformas','Copiar enlace','Compartir enlace','Enlace copiado.','No se pudo copiar el enlace.','No se pudo compartir el enlace.']};
 const text=()=>labels[state.ui]||labels.en;
-let timer;
-function notice(message){const box=$('toast');clearTimeout(timer);box.textContent=message;box.classList.add('applied-notice');box.hidden=false;timer=setTimeout(()=>{box.hidden=true;box.classList.remove('applied-notice')},2000)}
+function notice(message){showMenuNotice(message)}
 window.VocabLinkCopied=success=>notice(text()[success?3:4]);
 const previous=renderDialog;
-renderDialog=function(){previous();if(dialog!=='menu')return;const theme=document.querySelector('.theme-select-section');if(!theme)return;const t=text();theme.insertAdjacentHTML('afterend','<section class="panel other-platforms-panel"><h3 class="account-heading">'+t[0]+'</h3><a href="'+url+'" data-platform-link="open" style="display:block;overflow-wrap:anywhere;margin:14px 0">'+url+'</a><button type="button" class="account-row" data-platform-link="copy">'+t[1]+'</button><button type="button" class="account-row" data-platform-link="share">'+t[2]+'</button></section>')};
+renderDialog=function(){previous();if(dialog!=='menu')return;const theme=document.querySelector('.theme-select-section');if(!theme)return;const t=text();theme.insertAdjacentHTML('afterend','<section class="panel other-apps other-platforms-panel"><h3 class="account-heading">'+t[0]+'</h3><a class="other-app-link" href="'+url+'" data-platform-link="open"><img width="64" height="64" alt="Vocab" src="'+siteLogo+'"><span style="white-space:normal;line-height:1.3">Vocab Personal Dictionary</span>'+icon('arrow')+'</a><button type="button" class="account-row" style="margin-top:16px" data-platform-link="copy">'+t[1]+'</button><button type="button" class="account-row" data-platform-link="share">'+t[2]+'</button></section>')};
 document.addEventListener('click',async event=>{const button=event.target.closest('[data-platform-link]');if(!button)return;event.preventDefault();const action=button.dataset.platformLink;if(action==='open'){if(!nativeSend('openExternal',{url}))window.open(url,'_blank','noopener');return}if(action==='copy'){if(nativeSend('copyPlatformLink'))return;try{await navigator.clipboard.writeText(url);notice(text()[3])}catch{notice(text()[4])}return}if(action==='share'){if(nativeSend('sharePlatformLink'))return;try{if(navigator.share)await navigator.share({title:'Vocab',url});else{await navigator.clipboard.writeText(url);notice(text()[3])}}catch(error){if(error.name!=='AbortError')notice(text()[5])}}});
 })();
 })();
