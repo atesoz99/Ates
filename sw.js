@@ -1,5 +1,5 @@
 'use strict';
-const VERSION="web-name-4";
+const VERSION="web-english-5";
 const ROOT=new URL('./',self.location.href);
 const PREFIX='vocab-offline-'+ROOT.pathname.replace(/[^a-z0-9]/gi,'_')+'-';
 const CACHE=PREFIX+VERSION;
