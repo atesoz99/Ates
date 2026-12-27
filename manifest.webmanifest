@@ -1,9 +1,9 @@
 {
   "id": "./",
-  "name": "Vocab — Kişisel Sözlük",
-  "short_name": "Vocab",
-  "description": "Kelime setlerin ve notların, kendi cihazında.",
-  "lang": "tr",
+  "name": "Vocab Personal Dictionary",
+  "short_name": "Vocab Personal Dictionary",
+  "description": "Vocab Personal Dictionary",
+  "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
