@@ -1,0 +1,13 @@
+/* Phone layout stays intact; desktop uses the full available width. */
+@media(min-width:768px){
+  .app{width:100%;max-width:none!important;margin-inline:0}
+  .app>header{width:calc(100% - 64px);max-width:none}
+  #main{padding-left:32px!important;padding-right:32px!important}
+  #main .word-list,#main .note-list,#main .set-list{grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));align-items:start}
+  .tabs{width:100%;max-width:none}
+  .overlay .sheet{max-width:960px;padding-left:32px;padding-right:32px}
+  #word-form>.word-save-bar,#note-form>.note-bottom-bar,.cards-setup-save{max-width:960px;padding-left:32px;padding-right:32px}
+  .alphabet-index{right:6px}
+}
+.note-bottom-bar .note-recognition-actions,.note-bottom-bar>p.note{display:none}
+.web-notice{position:fixed;bottom:calc(106px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:110;max-width:min(600px,calc(100vw - 36px));width:max-content;padding:12px 17px;border-radius:8px;background:#202020;color:#fff;font:14px/1.5 Arial,sans-serif;text-align:center;pointer-events:none}

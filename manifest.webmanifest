@@ -1,0 +1,36 @@
+{
+  "id": "./",
+  "name": "Vocab — Kişisel Sözlük",
+  "short_name": "Vocab",
+  "description": "Kelime setlerin ve notların, kendi cihazında.",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4efe6",
+  "theme_color": "#f4efe6",
+  "categories": [
+    "education",
+    "productivity"
+  ],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "./icons/vocab-1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "file_handlers": [
+    {
+      "action": "./",
+      "accept": {
+        "application/vnd.atesoz.vocab+json": [
+          ".vocab"
+        ]
+      }
+    }
+  ]
+}

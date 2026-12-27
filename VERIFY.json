@@ -1,0 +1,66 @@
+{
+  "source": "Vocab HTML v204",
+  "build": "b109170b",
+  "files": {
+    "sharing": [
+      {
+        "mode": "native-mime",
+        "shares": 1,
+        "downloads": 0,
+        "result": true
+      },
+      {
+        "mode": "json-mime",
+        "shares": 1,
+        "downloads": 0,
+        "result": true
+      },
+      {
+        "mode": "download",
+        "shares": 0,
+        "downloads": 1,
+        "result": true
+      },
+      {
+        "mode": "cancel",
+        "shares": 1,
+        "downloads": 0,
+        "result": false
+      },
+      {
+        "mode": "share-denied",
+        "shares": 1,
+        "downloads": 1,
+        "result": true
+      }
+    ],
+    "importing": {
+      "valid": 2,
+      "invalidRejected": true,
+      "largeBlockedBeforeRead": true,
+      "backupUsesRestore": true
+    }
+  },
+  "serviceWorker": {
+    "initialOffline": true,
+    "updatedOffline": true,
+    "staticCache": true,
+    "otherCachesPreserved": true,
+    "foreignRequestsUntouched": true,
+    "postRequestsUntouched": true,
+    "forcedReload": false,
+    "environment": "mocked browser APIs, no real Chrome"
+  },
+  "checks": [
+    "All JavaScript syntax parsed",
+    "Original core file validation, quiz, note editing and card-study functions preserved",
+    "Manifest relative scope and standalone mode validated",
+    "Original 1024x1024 PNG reused without alteration",
+    "Desktop layout fluid with card grids; mobile layout preserved"
+  ],
+  "limitations": [
+    "No real browser/Android installation test: execution environment unavailable.",
+    "Hosting is not yet deployed.",
+    "File sharing uses the browser share menu when supported and otherwise downloads the same .vocab file."
+  ]
+}
