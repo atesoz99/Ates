@@ -1050,9 +1050,6 @@ renderNoteForm=function(){renderNoteFormBefore198();syncNoteToolMask()};
 labelTranslationCache.clear();
 render();
 
-})();
-</script>
-<script>
 (()=>{
 const url='https://vocabpersonaldictionary.pages.dev/';
 const labels={
@@ -1069,6 +1066,7 @@ window.VocabLinkCopied=success=>notice(text()[success?3:4]);
 const previous=renderDialog;
 renderDialog=function(){previous();if(dialog!=='menu')return;const theme=document.querySelector('.theme-select-section');if(!theme)return;const t=text();theme.insertAdjacentHTML('afterend','<section class="panel other-platforms-panel"><h3 class="account-heading">'+t[0]+'</h3><a href="'+url+'" data-platform-link="open" style="display:block;overflow-wrap:anywhere;margin:14px 0">'+url+'</a><button type="button" class="account-row" data-platform-link="copy">'+t[1]+'</button><button type="button" class="account-row" data-platform-link="share">'+t[2]+'</button></section>')};
 document.addEventListener('click',async event=>{const button=event.target.closest('[data-platform-link]');if(!button)return;event.preventDefault();const action=button.dataset.platformLink;if(action==='open'){if(!nativeSend('openExternal',{url}))window.open(url,'_blank','noopener');return}if(action==='copy'){if(nativeSend('copyPlatformLink'))return;try{await navigator.clipboard.writeText(url);notice(text()[3])}catch{notice(text()[4])}return}if(action==='share'){if(nativeSend('sharePlatformLink'))return;try{if(navigator.share)await navigator.share({title:'Vocab',url});else{await navigator.clipboard.writeText(url);notice(text()[3])}}catch(error){if(error.name!=='AbortError')notice(text()[5])}}});
+})();
 })();
 </script>
 </body></html>
