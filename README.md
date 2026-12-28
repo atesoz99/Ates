@@ -1,31 +1,12 @@
-# Vocab Web
+# Vocab Personal Dictionary — GitHub Pages
+Prepared for the GitHub username vocabpersonaldictionary, if available.
+If another username is chosen, update the Open Graph absolute URLs in index.html to that username before publishing.
 
-Ücretsiz statik barındırma için hazırlanmış, Chrome'dan ana ekrana eklenebilen Vocab sürümü.
+Create a public repository named vocabpersonaldictionary.github.io.
+Upload the contents of this folder directly to the repository root, including icons and .nojekyll.
+In Settings > Pages choose Deploy from a branch, main, /(root), then Save.
+Use the live URL shown in Settings > Pages after deployment succeeds.
 
-- Telefonda tek sütunlu mobil yerleşim; PC'de tam genişlik ve uygun çoklu kart sütunları.
-- Kullanıcı kaydı ve sunucuda veri depolama yok. Veriler tarayıcıda kalır.
-- .vocab dosyalarını menüdeki “Set ve not ekle” ile içe aktarın.
-- Mevcut “Set ve not paylaş”, yedekleme ve geri yükleme işlevleri korunur.
-- Dosya paylaşımı desteklenen telefonda sistem paylaşım menüsü açılır. Desteklenmiyorsa aynı .vocab dosyası indirilir; dosya yöneticisinden paylaşılabilir.
-- Chrome menüsünden veya uygulamanın menüsünden ana ekrana ekleme.
-- İlk başarılı yüklemenin ve servis çalışanı kurulumunun ardından çevrimdışı açılma.
-- Seslendirme, tarayıcının ve cihazın sunduğu sesleri kullanır. iOS'taki Swift ses motoru bu web sürümünde kullanılmaz.
-- Fotoğraftan metin tanıma bu web sürümüne eklenmemiştir.
-
-## Yayın
-
-Bu kaynak paketi henüz canlı bir site değildir.
-
-Netlify'da ücretsiz planla Bu paketin index.html dosyasının bulunduğu kök dizini yayınlayın. netlify.toml bu ayarı içerir. Alan adı satın almak gerekmez. Site adına “vocab” ekleyin; kişisel ad veya “ates” eklemeyin. İstenen adın müsaitliği yayın sırasında kontrol edilir.
-
-Chrome kurulumu ve çevrimdışı çalışma için HTTPS gerekir. Netlify'nın verdiği .netlify.app adresi HTTPS kullanır.
-
-## Güncelleme ve veri
-
-Yeni sürüm otomatik sayfa yenilemesi yapmaz; açık formdaki yazı korunur. Yeni dosyalar sonraki açılışta gelir. Önbellek yalnızca uygulama dosyalarını içerir; kelimeler ve notlar yerel depolamada saklanır. Tarayıcı verilerini silmeden önce uygulamadan yedek alın.
-
-Yüklü uygulama ile aynı Chrome profilindeki site aynı yerel veriyi kullanır. Farklı cihazlar arasında eşitleme yapılmaz.
-
-## Doğrulama sınırı
-
-Kaynak ve servis çalışanı denetimleri yapılabilir; bu oturumda çalışma ortamı başlamadığı için gerçek Chrome / Android kurulum testi çalıştırılamadı.
+New users start empty, in English, with cream theme. Existing local data is preserved.
+Local data does not move across origins: export from the old site and restore on the new site.
+No Cloudflare Functions, Netlify subscription, build command, or paid domain is required.
