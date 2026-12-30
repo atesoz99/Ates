@@ -1,0 +1,10 @@
+'use strict';
+const VERSION="web-articles-216";
+const ROOT=new URL('./',self.location.href);
+const PREFIX='vocab-offline-'+ROOT.pathname.replace(/[^a-z0-9]/gi,'_')+'-';
+const CACHE=PREFIX+VERSION;
+const SHELL=new URL('./',ROOT).href;
+const ASSETS=['./','./index.html','./pwa.js','./pwa.css','./manifest.webmanifest','./icons/vocab-1024.png'].map(path=>new URL(path,ROOT).href);
+self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith(PREFIX)&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',event=>{const request=event.request,url=new URL(request.url);if(request.method!=='GET'||url.origin!==ROOT.origin||!url.pathname.startsWith(ROOT.pathname))return;if(request.mode==='navigate'){event.respondWith((async()=>{try{const response=await fetch(request);if(!response.ok)throw Error('Navigation unavailable');if(url.pathname===ROOT.pathname||url.pathname===new URL('index.html',ROOT).pathname){const cache=await caches.open(CACHE);await cache.put(SHELL,response.clone())}return response}catch{const cache=await caches.open(CACHE);return await cache.match(SHELL)||await cache.match(new URL('index.html',ROOT).href)||Response.error()}})());return}if(ASSETS.includes(url.href))event.respondWith(caches.open(CACHE).then(async cache=>await cache.match(request)||fetch(request)))});
