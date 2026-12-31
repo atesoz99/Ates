@@ -9,6 +9,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -43,6 +44,10 @@ class MainActivity : ComponentActivity() {
     private lateinit var progress: ProgressBar
     private lateinit var errorView: TextView
     private val io = Executors.newSingleThreadExecutor()
+    private lateinit var launchGate: LaunchGate
+    private var visualRequestPending = false
+    private var launchTimeout: Runnable? = null
+    private var windowColor: Int? = null
     private var ready = false
     private var english = false
     private var dark = true
@@ -72,10 +77,14 @@ class MainActivity : ComponentActivity() {
         WindowCompat.setDecorFitsSystemWindows(window, false)
         window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
         root = FrameLayout(this)
+        launchGate = LaunchGate(root)
+        if (Build.VERSION.SDK_INT >= 31) splashScreen.setOnExitAnimationListener { it.remove() }
+        launchTimeout = Runnable { if (!launchGate.isOpen) showLoadError(text("Uygulama açılamadı. Tekrar denemek için dokunun.", "Unable to open the app. Tap to retry.")) }
+        root.postDelayed(launchTimeout!!, 15_000)
         // The native select dialog inherits the WebView context, not CSS color-scheme.
         webContext = android.view.ContextThemeWrapper(this, if (dark) R.style.Theme_Hesap_Web_Dark else R.style.Theme_Hesap_Web_Light)
         web = WebView(webContext)
-        progress = ProgressBar(this)
+        progress = ProgressBar(this).apply { visibility = View.GONE }
         errorView = TextView(this).apply {
             textSize = 17f; gravity = android.view.Gravity.CENTER; setPadding(24, 24, 24, 24)
             visibility = View.GONE
@@ -142,7 +151,7 @@ class MainActivity : ComponentActivity() {
             }
             override fun onPageStarted(view: WebView?, url: String?, favicon: android.graphics.Bitmap?) { ready = false; generation++ }
             override fun onPageFinished(view: WebView?, url: String?) {
-                if (url == APP_URL) pageReady()
+                if (url == APP_URL) { pageReady(); requestContentReveal() }
             }
             override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
                 if (request.isForMainFrame) showLoadError(text("Uygulama açılamadı. Tekrar denemek için dokunun.", "Unable to open the app. Tap to retry."))
@@ -161,8 +170,8 @@ class MainActivity : ComponentActivity() {
         loadApp()
     }
 
-    private fun loadApp() { errorView.visibility = View.GONE; progress.visibility = View.VISIBLE; web.visibility = View.VISIBLE; web.loadUrl(APP_URL) }
-    private fun showLoadError(message: String) { progress.visibility = View.GONE; errorView.text = message; errorView.visibility = View.VISIBLE }
+    private fun loadApp() { errorView.visibility = View.GONE; progress.visibility = if (launchGate.isOpen) View.VISIBLE else View.GONE; web.visibility = View.VISIBLE; web.loadUrl(APP_URL) }
+    private fun showLoadError(message: String) { progress.visibility = View.GONE; errorView.text = message; errorView.visibility = View.VISIBLE; revealContent() }
     private fun pageReady() {
         if (ready) return
         ready = true; progress.visibility = View.GONE
@@ -170,17 +179,35 @@ class MainActivity : ComponentActivity() {
         openPendingNotice()
         web.evaluateJavascript("window.Hesap?.refreshNotifications(undefined,true);", null)
     }
+    private fun requestContentReveal() {
+        if (launchGate.isOpen || visualRequestPending || isFinishing || isDestroyed) return
+        if(!ViewCompat.isLaidOut(web)||web.width==0||web.height==0){web.postOnAnimation { requestContentReveal() };return}
+        visualRequestPending = true
+        web.postVisualStateCallback(1L, object : WebView.VisualStateCallback() {
+            override fun onComplete(requestId: Long) {
+                if (!isFinishing && !isDestroyed) revealContent()
+            }
+        })
+    }
+    private fun revealContent() {
+        if (launchGate.isOpen) return
+        launchTimeout?.let { root.removeCallbacks(it) }; launchTimeout = null
+        launchGate.open()
+        applyNativeTheme()
+    }
     private fun text(tr: String, en: String) = if (english) en else tr
     private fun applyNativeTheme() {
         val white = prefs.getString("theme", "") == "white"
         if (::webContext.isInitialized) webContext.setTheme(if (dark) R.style.Theme_Hesap_Web_Dark else R.style.Theme_Hesap_Web_Light)
         val background = if (dark) Color.rgb(24, 26, 30) else if (white) Color.rgb(254, 254, 255) else Color.rgb(244, 239, 230)
         // Once the app opens, system bars follow its selected theme rather than the splash blue.
-        window.statusBarColor = background
-        window.navigationBarColor = background
+        val chromeColor = if (launchGate.isOpen) background else Color.parseColor("#304660")
+        if (windowColor != chromeColor) { window.setBackgroundDrawable(ColorDrawable(chromeColor)); windowColor = chromeColor }
+        window.statusBarColor = chromeColor
+        window.navigationBarColor = chromeColor
         root.setBackgroundColor(background); web.setBackgroundColor(background)
         errorView.setBackgroundColor(background); errorView.setTextColor(if (dark) Color.WHITE else Color.BLACK)
-        WindowCompat.getInsetsController(window, root).apply { isAppearanceLightStatusBars = !dark; isAppearanceLightNavigationBars = !dark }
+        WindowCompat.getInsetsController(window, root).apply { isAppearanceLightStatusBars = launchGate.isOpen && !dark; isAppearanceLightNavigationBars = launchGate.isOpen && !dark }
     }
     private fun deliver(payload: JSONObject) {
         if (isFinishing || isDestroyed || !ready) return
@@ -193,7 +220,7 @@ class MainActivity : ComponentActivity() {
     }
     private fun onBridge(message: JSONObject) {
         when (message.optString("action")) {
-            "ready" -> pageReady()
+            "ready" -> { pageReady(); requestContentReveal() }
             "language" -> { english = message.optString("language") == "en"; prefs.edit().putString("language", if (english) "en" else "tr").apply() }
             "theme" -> { dark = message.optBoolean("dark"); prefs.edit().putBoolean("dark", dark).putString("theme", message.optString("theme", if (dark) "dark" else "light")).apply(); applyNativeTheme() }
             "pickDate" -> pickDate(message)
@@ -327,6 +354,6 @@ class MainActivity : ComponentActivity() {
         if (!ready) { finish(); return }
         web.evaluateJavascript("window.HesapAndroidBack?.()") { handled -> if (handled != "true") finish() }
     }
-    override fun onDestroy() { dateDialog?.dismiss(); if (::web.isInitialized) { ready = false; web.destroy() }; io.shutdown(); super.onDestroy() }
+    override fun onDestroy() { launchTimeout?.let { if (::root.isInitialized) root.removeCallbacks(it) }; dateDialog?.dismiss(); if (::web.isInitialized) { ready = false; web.destroy() }; io.shutdown(); super.onDestroy() }
     companion object { const val APP_ORIGIN = "https://appassets.androidplatform.net"; const val APP_URL = "$APP_ORIGIN/assets/finans-ilk-prototip.html"; const val MAX_BACKUP = 20 * 1024 * 1024; const val EXPORT_FILE = 100; const val IMPORT_FILE = 101; const val PERMISSION_NOTIFICATIONS = 102 }
 }

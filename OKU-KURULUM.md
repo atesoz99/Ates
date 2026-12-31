@@ -37,3 +37,7 @@ Derleme, birim testleri, Android Lint ve tarayıcıda Android köprüsü/arayüz
 ## İlk yayında
 
 Paket adı/applicationId, Play Console kaydıyla aynı olmalıdır. `versionCode` sonraki her yüklemede artmalıdır. İmzasız AAB doğrudan yayımlanamaz; kendi yükleme anahtarınızla imzalayın. Test anahtarını üretim anahtarı olarak kullanmayın.
+
+## Android v530
+
+Açılış logosundan sonra görünen boş ekran ve dönen yükleme göstergesi kaldırıldı. Android açılış ekranı ilk WebView karesi hazır olana kadar korunur. Sistem çubukları da bu sırada açılış renginde kalır. Ana ekran ölçüleri ve finans hesaplamaları değiştirilmedi. versionCode: 4.

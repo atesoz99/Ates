@@ -1,5 +1,9 @@
 {
   "prototype": "Hesap v529",
   "sha256": "a12e55342ba32658adfff7fdfaf12a52f45a2414a08a998720d86df44b53d98c",
-  "applicationId": "com.ates.hesap"
+  "applicationId": "com.ates.hesap",
+  "androidRevision": "v530",
+  "androidChanges": [
+    "Keep native splash until complete WebView frame; no blank loading frame or initial spinner; preserve theme and UI layout"
+  ]
 }

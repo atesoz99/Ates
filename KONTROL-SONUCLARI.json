@@ -6,10 +6,16 @@
       "tests": "3",
       "failures": "0",
       "errors": "0"
+    },
+    {
+      "name": "com.ates.hesap.LaunchGateTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0"
     }
   ],
   "lintErrors": 0,
-  "lintWarnings": 29,
+  "lintWarnings": 32,
   "webBridge": {
     "app": "Hesap",
     "source": "v528",
@@ -23,13 +29,13 @@
   "physicalAndroidDeviceTest": false,
   "emulatorTest": false,
   "releaseSigning": "Unsigned; sign with your own upload key in Android Studio",
-  "package": "package: name='com.ates.hesap' versionCode='3' versionName='1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+  "package": "package: name='com.ates.hesap' versionCode='4' versionName='1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
   "apkSignatureValid": true,
   "apk16KBZipAlignment": true,
   "apkAssetsMatchSource": true,
   "aabAssetsMatchSource": true,
-  "apkSha256": "2d20ce024d6bfe0e52e8f08c907a399519cc65a7b43d4e4851a905e4c717a3bc",
-  "aabSha256": "8ff2272e032421d9445bdcd828d18c7b653c3edd20d76536ab02f86e525fd89b",
+  "apkSha256": "c90246838d1fc7577144f3e0446f7b3f3e0e1f4a493290a92628fa823310c8ed",
+  "aabSha256": "244c08a07374c97c9f517b43659c4fdf96d00e9c0d7fedc152addb8446111b3b",
   "layoutChange": {
     "checks": [
       {
@@ -107,5 +113,11 @@
     ],
     "recordHidesPlaceholder": true,
     "runtimeErrors": []
-  }
+  },
+  "androidRevision": "v530",
+  "singleNativeSplash": true,
+  "activityDrawWaitsForWebViewVisualCommit": true,
+  "systemBarsKeepLaunchColorUntilReveal": true,
+  "initialSpinnerRemoved": true,
+  "prototypeHtmlUnchanged": true
 }
