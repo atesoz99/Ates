@@ -1,6 +1,6 @@
-# Hesap Android — Hesap v528
+# Hesap Android — Hesap v529
 
-Bu Android Studio projesi Hesap v528 prototipini yerel WebView içinde paketler. Arayüz uygulamanın kendi assets klasöründen açılır; uzaktaki siteye bağlı değildir.
+Bu Android Studio projesi Hesap v529 prototipini yerel WebView içinde paketler. Arayüz uygulamanın kendi assets klasöründen açılır; uzaktaki siteye bağlı değildir.
 
 ## Açma ve deneme
 

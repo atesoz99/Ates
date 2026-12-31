@@ -1,5 +1,5 @@
 {
-  "prototype": "v528",
+  "prototype": "v529",
   "unitTests": [
     {
       "name": "com.ates.hesap.RulesTest",
@@ -23,11 +23,89 @@
   "physicalAndroidDeviceTest": false,
   "emulatorTest": false,
   "releaseSigning": "Unsigned; sign with your own upload key in Android Studio",
-  "package": "package: name='com.ates.hesap' versionCode='2' versionName='1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+  "package": "package: name='com.ates.hesap' versionCode='3' versionName='1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
   "apkSignatureValid": true,
   "apk16KBZipAlignment": true,
   "apkAssetsMatchSource": true,
   "aabAssetsMatchSource": true,
-  "apkSha256": "06064cfe2e11254fca5344e0cfb660aada1b7dc1b093a7a0f4351b1f781e77a4",
-  "aabSha256": "68227d05b12cd552ce01c4f91f3febb3b9b16b40dd783ac4eb959fcaf6fabca9"
+  "apkSha256": "2d20ce024d6bfe0e52e8f08c907a399519cc65a7b43d4e4851a905e4c717a3bc",
+  "aabSha256": "8ff2272e032421d9445bdcd828d18c7b653c3edd20d76536ab02f86e525fd89b",
+  "layoutChange": {
+    "checks": [
+      {
+        "width": 320,
+        "theme": "white",
+        "zeroTop": 215,
+        "zeroBottom": 236,
+        "dashTop": 218,
+        "dashBottom": 235
+      },
+      {
+        "width": 320,
+        "theme": "light",
+        "zeroTop": 215,
+        "zeroBottom": 236,
+        "dashTop": 218,
+        "dashBottom": 235
+      },
+      {
+        "width": 320,
+        "theme": "dark",
+        "zeroTop": 215,
+        "zeroBottom": 236,
+        "dashTop": 218,
+        "dashBottom": 235
+      },
+      {
+        "width": 393,
+        "theme": "white",
+        "zeroTop": 215,
+        "zeroBottom": 236,
+        "dashTop": 218,
+        "dashBottom": 235
+      },
+      {
+        "width": 393,
+        "theme": "light",
+        "zeroTop": 215,
+        "zeroBottom": 236,
+        "dashTop": 218,
+        "dashBottom": 235
+      },
+      {
+        "width": 393,
+        "theme": "dark",
+        "zeroTop": 215,
+        "zeroBottom": 236,
+        "dashTop": 218,
+        "dashBottom": 235
+      },
+      {
+        "width": 500,
+        "theme": "white",
+        "zeroTop": 215,
+        "zeroBottom": 236,
+        "dashTop": 218,
+        "dashBottom": 235
+      },
+      {
+        "width": 500,
+        "theme": "light",
+        "zeroTop": 215,
+        "zeroBottom": 236,
+        "dashTop": 218,
+        "dashBottom": 235
+      },
+      {
+        "width": 500,
+        "theme": "dark",
+        "zeroTop": 215,
+        "zeroBottom": 236,
+        "dashTop": 218,
+        "dashBottom": 235
+      }
+    ],
+    "recordHidesPlaceholder": true,
+    "runtimeErrors": []
+  }
 }
