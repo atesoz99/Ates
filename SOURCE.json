@@ -1,0 +1,11 @@
+{
+  "prototype": "Vocab v226",
+  "sourceSha256": "5c265689d99be59069872bc6831d9ec012714dcaca2d6e048d0d8d929b924d88",
+  "androidSha256": "0aab0d8cbef9ea8654e7277fc74697222f33b4a8de3226ccb44f45d1c1adc93c",
+  "applicationId": "com.atesoz.vocab",
+  "androidChanges": [
+    "Removed Hesap promotion",
+    "Empty first installation; existing data is preserved",
+    "Android bridge injected by the host"
+  ]
+}

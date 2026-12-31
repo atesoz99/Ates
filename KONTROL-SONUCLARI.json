@@ -1,0 +1,34 @@
+{
+  "prototype": "v226",
+  "unitTests": [
+    {
+      "name": "com.atesoz.vocab.VocabRulesTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0"
+    }
+  ],
+  "lintErrors": 0,
+  "lintWarnings": 15,
+  "webBridge": {
+    "app": "Vocab",
+    "initialDataEmpty": true,
+    "speechBridge": true,
+    "ocrBridgeAndEscaping": true,
+    "languages": 6,
+    "noOtherAppLinks": true,
+    "threeThemes": true,
+    "dataPersistence": true,
+    "runtimeErrors": []
+  },
+  "physicalAndroidDeviceTest": false,
+  "emulatorTest": false,
+  "releaseSigning": "Unsigned; sign with your own upload key in Android Studio",
+  "package": "package: name='com.atesoz.vocab' versionCode='1' versionName='1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+  "apkSignatureValid": true,
+  "apk16KBZipAlignment": true,
+  "apkAssetsMatchSource": true,
+  "aabAssetsMatchSource": true,
+  "apkSha256": "95561d53a3a52754925953f85f3c2038d5d923b6bddacb8d9c66453f5398b70d",
+  "aabSha256": "711d1cb13ff49992dc5856f737d9668a168a37c00c27a512321dafbfdb056e7e"
+}
