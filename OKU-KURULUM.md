@@ -1,4 +1,4 @@
-# Vocab Android — Vocab v226
+# Vocab Android — v227 (Vocab v226 tabanlı)
 
 Bu Android Studio projesi Vocab v226 prototipini yerel WebView içinde paketler. Arayüz uygulamanın kendi assets klasöründen açılır; uzaktaki siteye bağlı değildir.
 
@@ -39,3 +39,7 @@ Derleme, birim testleri, Android Lint ve tarayıcıda Android köprüsü/arayüz
 ## İlk yayında
 
 Paket adı/applicationId, Play Console kaydıyla aynı olmalıdır. `versionCode` sonraki her yüklemede artmalıdır. İmzasız AAB doğrudan yayımlanamaz; kendi yükleme anahtarınızla imzalayın. Test anahtarını üretim anahtarı olarak kullanmayın.
+
+## v227 düzeltmesi
+
+Açılış simgesindeki inset kaldırıldı; pencere içeriğinin etrafında 24 dp boşluk oluşması düzeltildi. Açılışta kare bitmap yerine aynı harfin şeffaf beyaz vektörü kullanılır. Ana ekran ve alt menünün CSS ölçüleri değiştirilmedi. versionCode: 2.

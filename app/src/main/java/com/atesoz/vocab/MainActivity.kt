@@ -5,6 +5,7 @@ import android.content.ClipData
 import android.content.Intent
 import android.graphics.BitmapFactory
 import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
 import android.media.AudioAttributes
 import android.net.Uri
 import android.os.Bundle
@@ -40,6 +41,7 @@ class MainActivity : ComponentActivity() {
     private lateinit var root: FrameLayout
     private lateinit var webContext: android.view.ContextThemeWrapper
     private lateinit var errorView: TextView
+    private var windowColor: Int? = null
     private var ready = false
     private var english = true
     private var theme = "light"
@@ -153,6 +155,7 @@ class MainActivity : ComponentActivity() {
     private fun applyTheme(){
         if(!::web.isInitialized)return
         val dark=theme=="dark";val color=Color.parseColor(if(dark)"#181a1e" else if(theme=="white")"#fefeff" else "#f4efe6")
+        if(windowColor != color){window.setBackgroundDrawable(ColorDrawable(color));windowColor=color}
         webContext.setTheme(if(dark)R.style.Theme_Vocab_Web_Dark else R.style.Theme_Vocab_Web_Light)
         root.setBackgroundColor(color);web.setBackgroundColor(color);errorView.setBackgroundColor(color);errorView.setTextColor(if(dark)Color.WHITE else Color.BLACK)
         window.statusBarColor=color;window.navigationBarColor=color

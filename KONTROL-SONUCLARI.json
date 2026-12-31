@@ -6,10 +6,16 @@
       "tests": "4",
       "failures": "0",
       "errors": "0"
+    },
+    {
+      "name": "com.atesoz.vocab.LaunchPaddingTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0"
     }
   ],
   "lintErrors": 0,
-  "lintWarnings": 15,
+  "lintWarnings": 20,
   "webBridge": {
     "app": "Vocab",
     "initialDataEmpty": true,
@@ -24,11 +30,24 @@
   "physicalAndroidDeviceTest": false,
   "emulatorTest": false,
   "releaseSigning": "Unsigned; sign with your own upload key in Android Studio",
-  "package": "package: name='com.atesoz.vocab' versionCode='1' versionName='1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+  "package": "package: name='com.atesoz.vocab' versionCode='2' versionName='1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
   "apkSignatureValid": true,
   "apk16KBZipAlignment": true,
   "apkAssetsMatchSource": true,
   "aabAssetsMatchSource": true,
-  "apkSha256": "95561d53a3a52754925953f85f3c2038d5d923b6bddacb8d9c66453f5398b70d",
-  "aabSha256": "711d1cb13ff49992dc5856f737d9668a168a37c00c27a512321dafbfdb056e7e"
+  "apkSha256": "526a2d53718dcbc14a1cfb97ba9a45de8f0a0cd13b789546ca50e3ed370a6f81",
+  "aabSha256": "d372a468a78bd314bdc097e88cca69ae059be417c5bae034f9d610105700d46c",
+  "androidRevision": "v227",
+  "openingMark": {
+    "transparentCorners": true,
+    "bounds": [
+      275,
+      315,
+      748,
+      721
+    ],
+    "visiblePixels": 52501
+  },
+  "windowPaddingRegressionTest": "Old inset drawable: 24 pixels per side; new launch drawable: zero pixels per side (Android API 28 Robolectric).",
+  "uiMarkupAndCssUnchangedOutsideOpeningIcon": true
 }
