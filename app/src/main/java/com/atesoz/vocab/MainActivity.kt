@@ -9,6 +9,7 @@ import android.graphics.drawable.ColorDrawable
 import android.media.AudioAttributes
 import android.net.Uri
 import android.os.Bundle
+import android.os.Build
 import android.speech.tts.TextToSpeech
 import android.view.View
 import android.view.WindowManager
@@ -41,6 +42,9 @@ class MainActivity : ComponentActivity() {
     private lateinit var root: FrameLayout
     private lateinit var webContext: android.view.ContextThemeWrapper
     private lateinit var errorView: TextView
+    private lateinit var launchGate: LaunchGate
+    private var visualRequestPending = false
+    private var launchTimeout: Runnable? = null
     private var windowColor: Int? = null
     private var ready = false
     private var english = true
@@ -88,6 +92,11 @@ class MainActivity : ComponentActivity() {
         WindowCompat.setDecorFitsSystemWindows(window,false)
         window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
         root=FrameLayout(this)
+        launchGate=LaunchGate(root)
+        // The starting window stays visible until the first complete WebView frame.
+        if(Build.VERSION.SDK_INT>=31)splashScreen.setOnExitAnimationListener { it.remove() }
+        launchTimeout=Runnable { if(!launchGate.isOpen)showError(text("Uygulama açılamadı. Tekrar denemek için dokunun.","Unable to open the app. Tap to retry.")) }
+        root.postDelayed(launchTimeout!!,15_000)
         webContext=android.view.ContextThemeWrapper(this,if(theme=="dark")R.style.Theme_Vocab_Web_Dark else R.style.Theme_Vocab_Web_Light)
         web=WebView(webContext)
         errorView=TextView(this).apply { textSize=17f;gravity=android.view.Gravity.CENTER;visibility=View.GONE;setOnClickListener { visibility=View.GONE;web.loadUrl(APP_URL) } }
@@ -121,7 +130,7 @@ class MainActivity : ComponentActivity() {
             override fun shouldInterceptRequest(view:WebView,request:WebResourceRequest):WebResourceResponse = loader.shouldInterceptRequest(request.url)?:WebResourceResponse("text/plain","UTF-8",403,"Blocked",emptyMap(),ByteArrayInputStream(ByteArray(0)))
             override fun shouldOverrideUrlLoading(view:WebView,request:WebResourceRequest):Boolean{if(request.isForMainFrame&&request.url.toString()==APP_URL)return false;if(request.isForMainFrame)openExternal(request.url);return true}
             override fun onPageStarted(view:WebView?,url:String?,icon:android.graphics.Bitmap?){ready=false}
-            override fun onPageFinished(view:WebView?,url:String?){if(url==APP_URL)pageReady()}
+            override fun onPageFinished(view:WebView?,url:String?){if(url==APP_URL){pageReady();requestContentReveal()}}
             override fun onReceivedError(view:WebView,request:WebResourceRequest,error:WebResourceError){if(request.isForMainFrame)showError(text("Uygulama açılamadı. Tekrar denemek için dokunun.","Unable to open the app. Tap to retry."))}
             override fun onRenderProcessGone(view:WebView,detail:RenderProcessGoneDetail):Boolean{ready=false;view.destroy();recreate();return true}
         }
@@ -139,12 +148,29 @@ class MainActivity : ComponentActivity() {
         tts=TextToSpeech(this){status -> speechReady=status==TextToSpeech.SUCCESS;if(speechReady){tts?.setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build());pendingSpeech?.let{pendingSpeech=null;speak(it.first,it.second)}}}
     }
     private fun text(tr:String,en:String)=if(english)en else tr
-    private fun showError(message:String){errorView.text=message;errorView.visibility=View.VISIBLE}
+    private fun showError(message:String){errorView.text=message;errorView.visibility=View.VISIBLE;revealContent()}
+    private fun requestContentReveal(){
+        if(launchGate.isOpen||visualRequestPending||isFinishing||isDestroyed)return
+        if(!ViewCompat.isLaidOut(web)||web.width==0||web.height==0){web.postOnAnimation { requestContentReveal() };return}
+        visualRequestPending=true
+        web.postVisualStateCallback(1L,object:WebView.VisualStateCallback(){
+            override fun onComplete(requestId:Long){
+                if(!isFinishing&&!isDestroyed)revealContent()
+            }
+        })
+    }
+    private fun revealContent(){
+        if(launchGate.isOpen)return
+        launchTimeout?.let { root.removeCallbacks(it) };launchTimeout=null
+        launchGate.open()
+        applyTheme()
+    }
     private fun call(function:String,vararg args:Any?){if(isFinishing||isDestroyed||!ready)return;val data=args.joinToString(","){when(it){null->"null";is String->JSONObject.quote(it);is Boolean,is Number->it.toString();else->JSONObject.quote(it.toString())}};web.evaluateJavascript("window.$function?.($data)",null)}
     private fun nativeError(){call("VocabNativeError")}
     private fun pageReady(){if(ready)return;ready=true;errorView.visibility=View.GONE;deliverSharedDocument()}
     private fun bridge(m:JSONObject){when(m.optString("action")){
         "ready" -> pageReady()
+        "painted" -> requestContentReveal()
         "appearance" -> {theme=m.optString("theme","light").takeIf{it in setOf("light","white","dark")}?:"light";val ui=m.optString("ui","en");english=ui!="tr";prefs.edit().putString("theme",theme).putString("ui",ui).apply();applyTheme()}
         "speakWord" -> speak(m.optString("text"),m.optString("language"))
         "import" -> if(!busy()){importing=true;runCatching{importPicker.launch(arrayOf("application/json","application/vnd.atesoz.vocab+json","application/octet-stream","text/plain"))}.onFailure{importing=false;nativeError()}}
@@ -155,11 +181,12 @@ class MainActivity : ComponentActivity() {
     private fun applyTheme(){
         if(!::web.isInitialized)return
         val dark=theme=="dark";val color=Color.parseColor(if(dark)"#181a1e" else if(theme=="white")"#fefeff" else "#f4efe6")
-        if(windowColor != color){window.setBackgroundDrawable(ColorDrawable(color));windowColor=color}
+        val chromeColor=if(launchGate.isOpen)color else Color.parseColor("#2a4368")
+        if(windowColor != chromeColor){window.setBackgroundDrawable(ColorDrawable(chromeColor));windowColor=chromeColor}
         webContext.setTheme(if(dark)R.style.Theme_Vocab_Web_Dark else R.style.Theme_Vocab_Web_Light)
         root.setBackgroundColor(color);web.setBackgroundColor(color);errorView.setBackgroundColor(color);errorView.setTextColor(if(dark)Color.WHITE else Color.BLACK)
-        window.statusBarColor=color;window.navigationBarColor=color
-        WindowCompat.getInsetsController(window,root).apply{isAppearanceLightStatusBars=!dark;isAppearanceLightNavigationBars=!dark}
+        window.statusBarColor=chromeColor;window.navigationBarColor=chromeColor
+        WindowCompat.getInsetsController(window,root).apply{isAppearanceLightStatusBars=launchGate.isOpen&&!dark;isAppearanceLightNavigationBars=launchGate.isOpen&&!dark}
     }
     private fun busy()=fileBusy||importing||exportID!=null||ocrID!=null
     private fun openExternal(uri:Uri){if(uri.scheme!="mailto"||uri.schemeSpecificPart!="vocabkisiselsozluk@outlook.com")return;runCatching{startActivity(Intent(Intent.ACTION_VIEW,uri))}.onFailure{nativeError()}}
@@ -225,6 +252,6 @@ class MainActivity : ComponentActivity() {
     override fun onSaveInstanceState(out:Bundle){super.onSaveInstanceState(out);out.putString("exportID",exportID);out.putString("exportPath",exportFile?.absolutePath);out.putString("ocrID",ocrID);out.putString("cameraPath",cameraFile?.absolutePath);out.putString("sharedURI",sharedURI?.toString())}
     override fun onPause(){if(::web.isInitialized)web.onPause();tts?.stop();super.onPause()}
     override fun onResume(){super.onResume();if(::web.isInitialized){web.onResume();if(ready)deliverSharedDocument()}}
-    override fun onDestroy(){ready=false;if(::web.isInitialized)web.destroy();tts?.stop();tts?.shutdown();if(recognizerLazy.isInitialized())recognizer.close();io.shutdown();super.onDestroy()}
+    override fun onDestroy(){launchTimeout?.let{if(::root.isInitialized)root.removeCallbacks(it)};ready=false;if(::web.isInitialized)web.destroy();tts?.stop();tts?.shutdown();if(recognizerLazy.isInitialized())recognizer.close();io.shutdown();super.onDestroy()}
     companion object{const val APP_ORIGIN="https://appassets.androidplatform.net";const val APP_URL="$APP_ORIGIN/assets/vocab.html";const val MAX_FILE=25*1024*1024}
 }

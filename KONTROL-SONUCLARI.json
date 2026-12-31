@@ -8,6 +8,12 @@
       "errors": "0"
     },
     {
+      "name": "com.atesoz.vocab.LaunchGateTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0"
+    },
+    {
       "name": "com.atesoz.vocab.LaunchPaddingTest",
       "tests": "2",
       "failures": "0",
@@ -15,7 +21,7 @@
     }
   ],
   "lintErrors": 0,
-  "lintWarnings": 20,
+  "lintWarnings": 21,
   "webBridge": {
     "app": "Vocab",
     "initialDataEmpty": true,
@@ -30,24 +36,57 @@
   "physicalAndroidDeviceTest": false,
   "emulatorTest": false,
   "releaseSigning": "Unsigned; sign with your own upload key in Android Studio",
-  "package": "package: name='com.atesoz.vocab' versionCode='2' versionName='1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+  "package": "package: name='com.atesoz.vocab' versionCode='3' versionName='1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
   "apkSignatureValid": true,
   "apk16KBZipAlignment": true,
   "apkAssetsMatchSource": true,
   "aabAssetsMatchSource": true,
-  "apkSha256": "526a2d53718dcbc14a1cfb97ba9a45de8f0a0cd13b789546ca50e3ed370a6f81",
-  "aabSha256": "d372a468a78bd314bdc097e88cca69ae059be417c5bae034f9d610105700d46c",
-  "androidRevision": "v227",
-  "openingMark": {
-    "transparentCorners": true,
-    "bounds": [
-      275,
-      315,
-      748,
-      721
-    ],
-    "visiblePixels": 52501
-  },
+  "apkSha256": "0c94358607f7cc0d9c17fe4b60cce2ee8ae4bd750e7465aedc198b847aecb5b8",
+  "aabSha256": "7cda4a5ea784bd01af2e18ba1cf502e4711499fa44e27621f34dec2080583ce7",
+  "androidRevision": "v228",
   "windowPaddingRegressionTest": "Old inset drawable: 24 pixels per side; new launch drawable: zero pixels per side (Android API 28 Robolectric).",
-  "uiMarkupAndCssUnchangedOutsideOpeningIcon": true
+  "startupThemes": [
+    {
+      "main": true,
+      "tabs": true,
+      "theme": "light",
+      "duplicateSplash": false
+    },
+    {
+      "main": true,
+      "tabs": true,
+      "theme": "dark",
+      "duplicateSplash": false
+    },
+    {
+      "main": true,
+      "tabs": true,
+      "theme": "white",
+      "duplicateSplash": false
+    }
+  ],
+  "singleNativeSplash": true,
+  "activityDrawWaitsForWebViewVisualCommit": true,
+  "systemBarsKeepLaunchColorUntilReveal": true,
+  "mainUiUnchangedExceptHeaderFlagFont": true,
+  "headerFlagCheck": [
+    {
+      "viewport": 320,
+      "font": "18px",
+      "width": 33,
+      "height": 33
+    },
+    {
+      "viewport": 393,
+      "font": "18px",
+      "width": 38,
+      "height": 38
+    },
+    {
+      "viewport": 500,
+      "font": "18px",
+      "width": 38,
+      "height": 38
+    }
+  ]
 }

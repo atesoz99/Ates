@@ -1,4 +1,4 @@
-# Vocab Android — v227 (Vocab v226 tabanlı)
+# Vocab Android — v228 (Vocab v226 tabanlı)
 
 Bu Android Studio projesi Vocab v226 prototipini yerel WebView içinde paketler. Arayüz uygulamanın kendi assets klasöründen açılır; uzaktaki siteye bağlı değildir.
 
@@ -43,3 +43,9 @@ Paket adı/applicationId, Play Console kaydıyla aynı olmalıdır. `versionCode
 ## v227 düzeltmesi
 
 Açılış simgesindeki inset kaldırıldı; pencere içeriğinin etrafında 24 dp boşluk oluşması düzeltildi. Açılışta kare bitmap yerine aynı harfin şeffaf beyaz vektörü kullanılır. Ana ekran ve alt menünün CSS ölçüleri değiştirilmedi. versionCode: 2.
+
+## v228 düzeltmesi
+
+Android ve HTML açılış ekranlarının art arda görünmesi kaldırıldı. Yalnızca Android açılış ekranı kullanılır; WebView ilk tam karesinin hazır olduğunu bildirene kadar ana pencerenin çizimi bekletilir. Üst ve alt sistem çubukları da bu sırada mavi kalır. Ek 600 ms bekleme ve ikinci logo ekranı kaldırıldı. Ana ekranın ve alt menünün ölçüleri değiştirilmedi. versionCode: 3.
+
+Üst sağdaki dil bayrağı 20 px yerine 18 px gösterilir. Düğmenin çapı ve dokunma alanı aynı kalır.

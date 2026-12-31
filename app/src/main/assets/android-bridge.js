@@ -2,7 +2,8 @@
   'use strict';
   if (location.origin !== 'https://appassets.androidplatform.net' || top !== window || !window.AndroidVocab) return;
   window.webkit = {messageHandlers:{vocab:{postMessage:message=>AndroidVocab.postMessage(JSON.stringify(message))}}};
-  addEventListener('vocab-first-paint',()=>webkit.messageHandlers.vocab.postMessage({action:'painted'}),{once:true});
+  const painted=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>webkit.messageHandlers.vocab.postMessage({action:'painted'})));
+  if(document.readyState==='loading')addEventListener('DOMContentLoaded',painted,{once:true});else painted();
   window.VocabAndroidBack = () => {
     const prompt=document.getElementById('data-confirm');
     if(prompt&&!prompt.hidden){prompt.querySelector('[data-action="data-prompt-cancel"]')?.click();return true;}

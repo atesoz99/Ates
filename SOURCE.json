@@ -1,13 +1,15 @@
 {
   "prototype": "Vocab v226",
   "sourceSha256": "5c265689d99be59069872bc6831d9ec012714dcaca2d6e048d0d8d929b924d88",
-  "androidSha256": "f40540e4c5a9665e7f0fbeb82039a9bb7ace170f9e7aa838fe2e7cf18f2ca839",
+  "androidSha256": "309fe36fc93cf8323858b17e0cfd1034e87419ef0319e27224d09287652b0e41",
   "applicationId": "com.atesoz.vocab",
   "androidChanges": [
     "Removed Hesap promotion",
     "Empty first installation; existing data is preserved",
     "Android bridge injected by the host",
-    "Remove splash drawable padding from window; transparent white glyph shared by native and HTML splash; unchanged bottom navigation dimensions"
+    "Remove splash drawable padding from window; transparent white glyph shared by native and HTML splash; unchanged bottom navigation dimensions",
+    "Single native splash: remove HTML opening cover and minimum delay; wait for WebView visual state before first Activity draw; preserve blue system bars until reveal",
+    "Reduce header language flag from 20px to 18px; button and touch target unchanged"
   ],
-  "androidRevision": "v227"
+  "androidRevision": "v228"
 }
