@@ -1,0 +1,7 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="288dp" android:height="288dp" android:viewportWidth="1536" android:viewportHeight="1536">
+<!-- White logo only. Padding keeps the complete ring within Android's splash safe circle. -->
+<group android:translateX="256" android:translateY="256">
+<path android:fillColor="#FFFFFF" android:pathData="M325,311H420V479H604V311H699V735H604V566H420V735H325Z"/>
+<path android:fillColor="@android:color/transparent" android:strokeColor="#FFFFFF" android:strokeWidth="56" android:strokeLineCap="butt" android:pathData="M534,144A368,368 0,0 1,880 490M880,534A368,368 0,0 1,534 880M490,880A368,368 0,0 1,144 534M144,490A368,368 0,0 1,490 144"/>
+</group>
+</vector>

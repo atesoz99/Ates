@@ -1,0 +1,33 @@
+{
+  "prototype": "v528",
+  "unitTests": [
+    {
+      "name": "com.ates.hesap.RulesTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0"
+    }
+  ],
+  "lintErrors": 0,
+  "lintWarnings": 29,
+  "webBridge": {
+    "app": "Hesap",
+    "source": "v528",
+    "whiteTheme": true,
+    "threeThemes": true,
+    "latestCumulativeGraph": true,
+    "nativeWidgetCurrency": true,
+    "backNavigation": true,
+    "runtimeErrors": []
+  },
+  "physicalAndroidDeviceTest": false,
+  "emulatorTest": false,
+  "releaseSigning": "Unsigned; sign with your own upload key in Android Studio",
+  "package": "package: name='com.ates.hesap' versionCode='2' versionName='1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+  "apkSignatureValid": true,
+  "apk16KBZipAlignment": true,
+  "apkAssetsMatchSource": true,
+  "aabAssetsMatchSource": true,
+  "apkSha256": "06064cfe2e11254fca5344e0cfb660aada1b7dc1b093a7a0f4351b1f781e77a4",
+  "aabSha256": "68227d05b12cd552ce01c4f91f3febb3b9b16b40dd783ac4eb959fcaf6fabca9"
+}

@@ -1,0 +1,31 @@
+<resources>
+<style name="Theme.Hesap" parent="android:style/Theme.Material.Light.NoActionBar">
+<item name="android:fontFamily">sans</item><item name="android:windowLightStatusBar">false</item><item name="android:windowActionModeOverlay">true</item><item name="android:windowBackground">@drawable/launch_background</item><item name="android:colorAccent">#a9c4df</item><item name="android:windowSoftInputMode">adjustResize</item>
+</style>
+<style name="Theme.Hesap.Web.Dark" parent="android:style/Theme.Material.NoActionBar">
+<item name="android:colorAccent">#a9c4df</item>
+<item name="android:colorBackgroundFloating">#22252a</item>
+<item name="android:textColorPrimary">#f1eadd</item>
+<item name="android:textColorSecondary">#b4afa5</item>
+<item name="android:alertDialogTheme">@style/Theme.Hesap.Select.Dark</item>
+</style>
+<style name="Theme.Hesap.Select.Dark" parent="android:style/Theme.Material.Dialog.Alert">
+<item name="android:colorAccent">#a9c4df</item>
+<item name="android:colorBackgroundFloating">#22252a</item>
+<item name="android:textColorPrimary">#f1eadd</item>
+<item name="android:textColorSecondary">#b4afa5</item>
+</style>
+<style name="Theme.Hesap.Web.Light" parent="android:style/Theme.Material.Light.NoActionBar">
+<item name="android:colorAccent">#344c63</item>
+<item name="android:colorBackgroundFloating">#fffcf6</item>
+<item name="android:textColorPrimary">#272e3a</item>
+<item name="android:textColorSecondary">#716e68</item>
+<item name="android:alertDialogTheme">@style/Theme.Hesap.Select.Light</item>
+</style>
+<style name="Theme.Hesap.Select.Light" parent="android:style/Theme.Material.Light.Dialog.Alert">
+<item name="android:colorAccent">#344c63</item>
+<item name="android:colorBackgroundFloating">#fffcf6</item>
+<item name="android:textColorPrimary">#272e3a</item>
+<item name="android:textColorSecondary">#716e68</item>
+</style>
+</resources>
