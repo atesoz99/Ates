@@ -3,6 +3,11 @@
   if (location.origin !== 'https://appassets.androidplatform.net' || window.top !== window) return;
   window.HesapNativeDatePicker = true;
   window.webkit = {messageHandlers: {hesap: {postMessage: message => AndroidHesap.postMessage(JSON.stringify(message))}}};
+  // Distinguish touch/pointer activation from keyboard navigation on circular header buttons.
+  document.addEventListener('pointerdown', () => document.documentElement.classList.add('android-pointer-input'), true);
+  document.addEventListener('keydown', event => {
+    if (!event.ctrlKey && !event.metaKey && !event.altKey) document.documentElement.classList.remove('android-pointer-input');
+  }, true);
   // Theme messages and Android back handling do not change financial calculations or HTML layout.
   const sendTheme = () => window.webkit.messageHandlers.hesap.postMessage({action:'theme',dark:document.documentElement.dataset.theme==='dark',theme:document.documentElement.dataset.theme});
   new MutationObserver(sendTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});

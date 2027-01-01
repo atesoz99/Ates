@@ -97,8 +97,8 @@
     }
   ],
   "lintErrors": 0,
-  "androidRevision": "v533",
-  "versionCode": 7,
+  "androidRevision": "v534",
+  "versionCode": 8,
   "prototypeHtmlUnchanged": true,
   "keyboardTest": {
     "hesap": [
@@ -164,7 +164,257 @@
     ],
     "errors": []
   },
-  "apkSha256": "ce7621e1d85d6de9b89f5ca052ca2d3250c6043eca72af1b6880943ee0b9ba2f",
-  "aabSha256": "62cc9eaee73fc10001a6eb1f88413081260b5d28fdceb891ceeaac3fa168f947",
-  "package": "package: name='com.ates.hesap' versionCode='7' versionName='1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'"
+  "apkSha256": "2b033a1c024376409fa9bc798883106898dca329976fca22da964e13eadcb45b",
+  "aabSha256": "167b75ba631db5450f3082f016531ee9d8502fedc29d916269b86c60940693b1",
+  "package": "package: name='com.ates.hesap' versionCode='8' versionName='1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+  "headerTouchTest": {
+    "cases": [
+      {
+        "width": 360,
+        "theme": "light",
+        "button": "notifications",
+        "touchHighlightDisabled": true,
+        "nativeAppearanceDisabled": true,
+        "opensAndCloses": true
+      },
+      {
+        "width": 360,
+        "theme": "light",
+        "button": "comparison",
+        "touchHighlightDisabled": true,
+        "nativeAppearanceDisabled": true,
+        "opensAndCloses": true
+      },
+      {
+        "width": 360,
+        "theme": "light",
+        "button": "calendar",
+        "touchHighlightDisabled": true,
+        "nativeAppearanceDisabled": true,
+        "opensAndCloses": true
+      },
+      {
+        "width": 360,
+        "theme": "light",
+        "button": "account",
+        "touchHighlightDisabled": true,
+        "nativeAppearanceDisabled": true,
+        "opensAndCloses": true
+      },
+      {
+        "width": 360,
+        "theme": "white",
+        "button": "notifications",
+        "touchHighlightDisabled": true,
+        "nativeAppearanceDisabled": true,
+        "opensAndCloses": true
+      },
+      {
+        "width": 360,
+        "theme": "white",
+        "button": "comparison",
+        "touchHighlightDisabled": true,
+        "nativeAppearanceDisabled": true,
+        "opensAndCloses": true
+      },
+      {
+        "width": 360,
+        "theme": "white",
+        "button": "calendar",
+        "touchHighlightDisabled": true,
+        "nativeAppearanceDisabled": true,
+        "opensAndCloses": true
+      },
+      {
+        "width": 360,
+        "theme": "white",
+        "button": "account",
+        "touchHighlightDisabled": true,
+        "nativeAppearanceDisabled": true,
+        "opensAndCloses": true
+      },
+      {
+        "width": 360,
+        "theme": "dark",
+        "button": "notifications",
+        "touchHighlightDisabled": true,
+        "nativeAppearanceDisabled": true,
+        "opensAndCloses": true
+      },
+      {
+        "width": 360,
+        "theme": "dark",
+        "button": "comparison",
+        "touchHighlightDisabled": true,
+        "nativeAppearanceDisabled": true,
+        "opensAndCloses": true
+      },
+      {
+        "width": 360,
+        "theme": "dark",
+        "button": "calendar",
+        "touchHighlightDisabled": true,
+        "nativeAppearanceDisabled": true,
+        "opensAndCloses": true
+      },
+      {
+        "width": 360,
+        "theme": "dark",
+        "button": "account",
+        "touchHighlightDisabled": true,
+        "nativeAppearanceDisabled": true,
+        "opensAndCloses": true
+      },
+      {
+        "width": 393,
+        "theme": "light",
+        "button": "notifications",
+        "touchHighlightDisabled": true,
+        "nativeAppearanceDisabled": true,
+        "opensAndCloses": true
+      },
+      {
+        "width": 393,
+        "theme": "light",
+        "button": "comparison",
+        "touchHighlightDisabled": true,
+        "nativeAppearanceDisabled": true,
+        "opensAndCloses": true
+      },
+      {
+        "width": 393,
+        "theme": "light",
+        "button": "calendar",
+        "touchHighlightDisabled": true,
+        "nativeAppearanceDisabled": true,
+        "opensAndCloses": true
+      },
+      {
+        "width": 393,
+        "theme": "light",
+        "button": "account",
+        "touchHighlightDisabled": true,
+        "nativeAppearanceDisabled": true,
+        "opensAndCloses": true
+      },
+      {
+        "width": 393,
+        "theme": "white",
+        "button": "notifications",
+        "touchHighlightDisabled": true,
+        "nativeAppearanceDisabled": true,
+        "opensAndCloses": true
+      },
+      {
+        "width": 393,
+        "theme": "white",
+        "button": "comparison",
+        "touchHighlightDisabled": true,
+        "nativeAppearanceDisabled": true,
+        "opensAndCloses": true
+      },
+      {
+        "width": 393,
+        "theme": "white",
+        "button": "calendar",
+        "touchHighlightDisabled": true,
+        "nativeAppearanceDisabled": true,
+        "opensAndCloses": true
+      },
+      {
+        "width": 393,
+        "theme": "white",
+        "button": "account",
+        "touchHighlightDisabled": true,
+        "nativeAppearanceDisabled": true,
+        "opensAndCloses": true
+      },
+      {
+        "width": 393,
+        "theme": "dark",
+        "button": "notifications",
+        "touchHighlightDisabled": true,
+        "nativeAppearanceDisabled": true,
+        "opensAndCloses": true
+      },
+      {
+        "width": 393,
+        "theme": "dark",
+        "button": "comparison",
+        "touchHighlightDisabled": true,
+        "nativeAppearanceDisabled": true,
+        "opensAndCloses": true
+      },
+      {
+        "width": 393,
+        "theme": "dark",
+        "button": "calendar",
+        "touchHighlightDisabled": true,
+        "nativeAppearanceDisabled": true,
+        "opensAndCloses": true
+      },
+      {
+        "width": 393,
+        "theme": "dark",
+        "button": "account",
+        "touchHighlightDisabled": true,
+        "nativeAppearanceDisabled": true,
+        "opensAndCloses": true
+      }
+    ],
+    "oldAppearance": {
+      "360": [
+        {
+          "id": "notifications-open",
+          "appearance": "auto"
+        },
+        {
+          "id": "comparison-open",
+          "appearance": "auto"
+        },
+        {
+          "id": "calendar-open",
+          "appearance": "auto"
+        },
+        {
+          "id": "account-open",
+          "appearance": "auto"
+        }
+      ],
+      "393": [
+        {
+          "id": "notifications-open",
+          "appearance": "auto"
+        },
+        {
+          "id": "comparison-open",
+          "appearance": "auto"
+        },
+        {
+          "id": "calendar-open",
+          "appearance": "auto"
+        },
+        {
+          "id": "account-open",
+          "appearance": "auto"
+        }
+      ]
+    },
+    "keyboardFocusPreserved": [
+      {
+        "width": "2px",
+        "pointer": false,
+        "visible": true,
+        "outline": "solid"
+      },
+      {
+        "width": "2px",
+        "pointer": false,
+        "visible": true,
+        "outline": "solid"
+      }
+    ],
+    "htmlUnchanged": true,
+    "errors": []
+  }
 }

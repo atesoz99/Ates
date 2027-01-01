@@ -18,3 +18,20 @@ html.android-ime-open .tabs {
     visibility: hidden !important;
     pointer-events: none !important;
 }
+
+/* Circular header controls use CSS artwork, not Android's native pressed-button paint. */
+.header-actions .menu-button {
+    -webkit-appearance: none;
+    appearance: none;
+    overflow: hidden;
+}
+.header-actions .menu-button,
+.header-actions .menu-button * {
+    -webkit-tap-highlight-color: transparent !important;
+}
+.header-actions .menu-button svg { pointer-events: none; }
+/* Touch must not leave a square focus ring; a keyboard event restores the existing focus style. */
+html.android-pointer-input .header-actions .menu-button:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}

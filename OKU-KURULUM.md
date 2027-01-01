@@ -53,3 +53,7 @@ Pencere açıkken arkadaki ana ekran, başlık ve alt menü çizilmez; yerleşim
 ## Android v533
 
 Klavye açılınca alt menünün klavyenin üstüne yükselmesi, Android IME görünürlüğüyle giderildi. Klavye kapanınca menü geri gelir. HTML prototipi değişmedi. 1–13. sürüm yedeklerini içe aktarma düzeltmesi de dahildir. versionCode: 7.
+
+## Android v534
+
+Üstteki yuvarlak düğmelerde Android’in yerel basılma görünümü kapatıldı. Dokunma sırasında düğme ve SVG alt öğelerindeki vurgu şeffaflaştırıldı; dokunmayla oluşan odak çerçevesi kaldırıldı. Klavyeyle gezinmenin odak göstergesi korunur. HTML prototipi ve düğmelerin ölçüleri değiştirilmedi. versionCode: 8.
