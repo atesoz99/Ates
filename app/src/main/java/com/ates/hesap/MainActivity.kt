@@ -337,7 +337,7 @@ class MainActivity : ComponentActivity() {
                 try {
                     val bytes = contentResolver.openInputStream(uri)?.use { input -> input.readBytesBounded(MAX_BACKUP) } ?: error("No input stream")
                     val payload = JSONObject(bytes.toString(Charsets.UTF_8))
-                    require(payload.optString("application") == "Hesap" && payload.optInt("version") in 1..2)
+                    require(payload.optString("application") == "Hesap" && payload.optInt("version") in 1..13)
                     runOnUiThread { importing = false; if (generation == pageGeneration) deliver(JSONObject().put("type", "import").put("payload", payload)) }
                 } catch (_: Exception) { runOnUiThread { importing = false; sendError(text("Dosya okunamadı; geçerli bir Hesap yedeği seç.", "The file could not be read. Select a valid Hesap backup.")) } }
             }

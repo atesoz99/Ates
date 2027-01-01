@@ -1,238 +1,81 @@
 {
-  "prototype": "v529",
-  "unitTests": [
-    {
-      "name": "com.ates.hesap.AndroidPageAssetsTest",
-      "tests": "1",
-      "failures": "0",
-      "errors": "0"
-    },
-    {
-      "name": "com.ates.hesap.RulesTest",
-      "tests": "3",
-      "failures": "0",
-      "errors": "0"
-    },
-    {
-      "name": "com.ates.hesap.LaunchGateTest",
-      "tests": "1",
-      "failures": "0",
-      "errors": "0"
-    }
-  ],
-  "lintErrors": 0,
-  "lintWarnings": 32,
-  "webBridge": {
-    "app": "Hesap",
-    "source": "v528",
-    "whiteTheme": true,
-    "threeThemes": true,
-    "latestCumulativeGraph": true,
-    "nativeWidgetCurrency": true,
-    "backNavigation": true,
-    "runtimeErrors": []
-  },
-  "physicalAndroidDeviceTest": false,
-  "emulatorTest": false,
-  "releaseSigning": "Unsigned; sign with your own upload key in Android Studio",
-  "package": "package: name='com.ates.hesap' versionCode='6' versionName='1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
-  "apkSignatureValid": true,
-  "apk16KBZipAlignment": true,
-  "apkAssetsMatchSource": true,
-  "aabAssetsMatchSource": true,
-  "apkSha256": "6f7e7e2a52db8fe84346a866816b24de30d38c6152f305d888f875d8308e5b9f",
-  "aabSha256": "7c4bf1830710fc02f6b6b76a1b88d5f91e07a69ac6d2eefae5f255454425a4cb",
-  "layoutChange": {
+  "change": "MainActivity.kt: payload.optInt(\"version\") in 1..2 -> 1..13",
+  "htmlUnchanged": true,
+  "otherFeaturesChanged": false,
+  "physicalDevicesTested": false,
+  "androidHtmlTests": {
+    "nativeAcceptedVersions": [
+      1,
+      13
+    ],
     "checks": [
       {
-        "width": 320,
-        "theme": "white",
-        "zeroTop": 215,
-        "zeroBottom": 236,
-        "dashTop": 218,
-        "dashBottom": 235
+        "language": "tr",
+        "version": 13,
+        "capital": 12,
+        "trades": 54,
+        "ledgers": [
+          "Pound",
+          "Euro",
+          "Gram altın",
+          "Dolar"
+        ],
+        "roundTrip": true
       },
       {
-        "width": 320,
-        "theme": "light",
-        "zeroTop": 215,
-        "zeroBottom": 236,
-        "dashTop": 218,
-        "dashBottom": 235
-      },
-      {
-        "width": 320,
-        "theme": "dark",
-        "zeroTop": 215,
-        "zeroBottom": 236,
-        "dashTop": 218,
-        "dashBottom": 235
-      },
-      {
-        "width": 393,
-        "theme": "white",
-        "zeroTop": 215,
-        "zeroBottom": 236,
-        "dashTop": 218,
-        "dashBottom": 235
-      },
-      {
-        "width": 393,
-        "theme": "light",
-        "zeroTop": 215,
-        "zeroBottom": 236,
-        "dashTop": 218,
-        "dashBottom": 235
-      },
-      {
-        "width": 393,
-        "theme": "dark",
-        "zeroTop": 215,
-        "zeroBottom": 236,
-        "dashTop": 218,
-        "dashBottom": 235
-      },
-      {
-        "width": 500,
-        "theme": "white",
-        "zeroTop": 215,
-        "zeroBottom": 236,
-        "dashTop": 218,
-        "dashBottom": 235
-      },
-      {
-        "width": 500,
-        "theme": "light",
-        "zeroTop": 215,
-        "zeroBottom": 236,
-        "dashTop": 218,
-        "dashBottom": 235
-      },
-      {
-        "width": 500,
-        "theme": "dark",
-        "zeroTop": 215,
-        "zeroBottom": 236,
-        "dashTop": 218,
-        "dashBottom": 235
+        "language": "en",
+        "version": 13,
+        "capital": 12,
+        "trades": 54,
+        "ledgers": [
+          "Pound",
+          "Euro",
+          "Gram altın",
+          "Dolar"
+        ],
+        "roundTrip": true
       }
     ],
-    "recordHidesPlaceholder": true,
-    "runtimeErrors": []
+    "errors": [],
+    "physicalDeviceTested": false
   },
-  "androidRevision": "v532",
-  "singleNativeSplash": true,
-  "activityDrawWaitsForWebViewVisualCommit": true,
-  "systemBarsKeepLaunchColorUntilReveal": true,
-  "initialSpinnerRemoved": true,
-  "prototypeHtmlUnchanged": false,
-  "dialogUiCheck": {
-    "cases": [
+  "iosHtmlTests": {
+    "nativeAcceptedVersions": [
+      1,
+      13
+    ],
+    "checks": [
       {
-        "width": 360,
-        "lang": "tr",
-        "theme": "light",
-        "stableInbox": true,
-        "underlayHidden": true,
-        "underlayRestored": true
+        "language": "tr",
+        "version": 13,
+        "capital": 12,
+        "trades": 54,
+        "ledgers": [
+          "Pound",
+          "Euro",
+          "Gram altın",
+          "Dolar"
+        ],
+        "roundTrip": true
       },
       {
-        "width": 360,
-        "lang": "tr",
-        "theme": "white",
-        "stableInbox": true,
-        "underlayHidden": true,
-        "underlayRestored": true
-      },
-      {
-        "width": 360,
-        "lang": "tr",
-        "theme": "dark",
-        "stableInbox": true,
-        "underlayHidden": true,
-        "underlayRestored": true
-      },
-      {
-        "width": 360,
-        "lang": "en",
-        "theme": "light",
-        "stableInbox": true,
-        "underlayHidden": true,
-        "underlayRestored": true
-      },
-      {
-        "width": 360,
-        "lang": "en",
-        "theme": "white",
-        "stableInbox": true,
-        "underlayHidden": true,
-        "underlayRestored": true
-      },
-      {
-        "width": 360,
-        "lang": "en",
-        "theme": "dark",
-        "stableInbox": true,
-        "underlayHidden": true,
-        "underlayRestored": true
-      },
-      {
-        "width": 393,
-        "lang": "tr",
-        "theme": "light",
-        "stableInbox": true,
-        "underlayHidden": true,
-        "underlayRestored": true
-      },
-      {
-        "width": 393,
-        "lang": "tr",
-        "theme": "white",
-        "stableInbox": true,
-        "underlayHidden": true,
-        "underlayRestored": true
-      },
-      {
-        "width": 393,
-        "lang": "tr",
-        "theme": "dark",
-        "stableInbox": true,
-        "underlayHidden": true,
-        "underlayRestored": true
-      },
-      {
-        "width": 393,
-        "lang": "en",
-        "theme": "light",
-        "stableInbox": true,
-        "underlayHidden": true,
-        "underlayRestored": true
-      },
-      {
-        "width": 393,
-        "lang": "en",
-        "theme": "white",
-        "stableInbox": true,
-        "underlayHidden": true,
-        "underlayRestored": true
-      },
-      {
-        "width": 393,
-        "lang": "en",
-        "theme": "dark",
-        "stableInbox": true,
-        "underlayHidden": true,
-        "underlayRestored": true
+        "language": "en",
+        "version": 13,
+        "capital": 12,
+        "trades": 54,
+        "ledgers": [
+          "Pound",
+          "Euro",
+          "Gram altın",
+          "Dolar"
+        ],
+        "roundTrip": true
       }
     ],
-    "oldPermissionReplyReplacedRows": true,
-    "nativeInlineStyles": true,
-    "staleCssRequests": 0,
-    "runtimeErrors": []
+    "errors": [],
+    "physicalDeviceTested": false
   },
-  "prototypeHtmlMatchesIos": false,
-  "financialCalculationsUnchanged": true,
-  "androidStylesEmbeddedInDocument": true,
-  "assetUrlsVersioned": true,
-  "unchangedNotificationRowsRetained": true
+  "build": "passed",
+  "unitTests": 5,
+  "lintErrors": 0
 }
