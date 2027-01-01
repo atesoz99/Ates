@@ -45,3 +45,7 @@ Açılış logosundan sonra görünen boş ekran ve dönen yükleme göstergesi 
 ## Android v531
 
 Tam sayfa pencerelerin kenarlarında ana ekranın ve alt menünün görünmesi opak Android arka planıyla giderildi. Bildirim düğmesine dokununca yeni sayfanın üstünde beliren mavi WebView dokunma vurgusu kaldırıldı. Klavye odak çerçeveleri, sayfa ölçüleri ve finans hesaplamaları aynı kaldı. versionCode: 5.
+
+## Android v532
+
+Pencere açıkken arkadaki ana ekran, başlık ve alt menü çizilmez; yerleşim ölçüleri korunur. Android stilleri doğrudan sayfaya eklenir ve kaynak adresleri sürümle yenilenir. Bildirim listesi ancak içeriği değiştiğinde, tek işlemle güncellenir; zaten verilmiş izin ikinci çizimi tetiklemez. Gerçek izin değişiklikleri ve bildirim planlaması korunur. versionCode: 6.

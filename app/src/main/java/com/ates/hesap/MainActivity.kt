@@ -126,13 +126,12 @@ class MainActivity : ComponentActivity() {
             when (path) {
                 "finans-ilk-prototip.html" -> {
                     val html = assets.open(path).bufferedReader().use { it.readText() }
-                    // WebView already lies inside the native safe area. Avoid applying CSS safe-area padding twice.
-                    val androidHtml = html.replace(Regex("env\\(safe-area-inset-(?:top|right|bottom|left)\\)"), "0px")
-                    val injected = androidHtml.replaceFirst("<head>", "<head><script src=\"/assets/android-bridge.js\"></script><link rel=\"stylesheet\" href=\"/assets/android-ui.css\">")
-                    WebResourceResponse("text/html", "UTF-8", ByteArrayInputStream(injected.toByteArray()))
+                    val css = assets.open("android-ui.css").bufferedReader().use { it.readText() }
+                    val injected = AndroidPageAssets.inject(html, css, BuildConfig.VERSION_CODE)
+                    WebResourceResponse("text/html", "UTF-8", 200, "OK", mapOf("Cache-Control" to "no-store"), ByteArrayInputStream(injected.toByteArray()))
                 }
-                "android-ui.css" -> WebResourceResponse("text/css", "UTF-8", assets.open(path))
-                "android-bridge.js" -> WebResourceResponse("application/javascript", "UTF-8", assets.open(path))
+                "android-ui.css" -> WebResourceResponse("text/css", "UTF-8", 200, "OK", mapOf("Cache-Control" to "no-store"), assets.open(path))
+                "android-bridge.js" -> WebResourceResponse("application/javascript", "UTF-8", 200, "OK", mapOf("Cache-Control" to "no-store"), assets.open(path))
                 else -> null
             }
         }.build()
@@ -248,7 +247,11 @@ class MainActivity : ComponentActivity() {
     private fun requestNotifications() {
         ReminderStore.createChannel(this)
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), PERMISSION_NOTIFICATIONS)
-        else deliver(JSONObject().put("type", "permission").put("granted", getSystemService(android.app.NotificationManager::class.java).areNotificationsEnabled()))
+        else if (!getSystemService(android.app.NotificationManager::class.java).areNotificationsEnabled()) {
+            deliver(JSONObject().put("type", "permission").put("granted", false))
+        }
+        // Already-granted permission needs no reply: the inbox is already rendered.
+        // Real permission results and returning from Settings still reschedule reminders.
     }
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
@@ -355,5 +358,5 @@ class MainActivity : ComponentActivity() {
         web.evaluateJavascript("window.HesapAndroidBack?.()") { handled -> if (handled != "true") finish() }
     }
     override fun onDestroy() { launchTimeout?.let { if (::root.isInitialized) root.removeCallbacks(it) }; dateDialog?.dismiss(); if (::web.isInitialized) { ready = false; web.destroy() }; io.shutdown(); super.onDestroy() }
-    companion object { const val APP_ORIGIN = "https://appassets.androidplatform.net"; const val APP_URL = "$APP_ORIGIN/assets/finans-ilk-prototip.html"; const val MAX_BACKUP = 20 * 1024 * 1024; const val EXPORT_FILE = 100; const val IMPORT_FILE = 101; const val PERMISSION_NOTIFICATIONS = 102 }
+    companion object { const val APP_ORIGIN = "https://appassets.androidplatform.net"; val APP_URL = "$APP_ORIGIN/assets/finans-ilk-prototip.html?v=${BuildConfig.VERSION_CODE}"; const val MAX_BACKUP = 20 * 1024 * 1024; const val EXPORT_FILE = 100; const val IMPORT_FILE = 101; const val PERMISSION_NOTIFICATIONS = 102 }
 }

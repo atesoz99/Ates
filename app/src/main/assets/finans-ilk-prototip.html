@@ -5415,15 +5415,22 @@ let goldOz=isMetalAsset(asset)&&isBuy?(averageIncome?(stats?.held>0&&stats?.usdA
     
     return entries.sort((a,b)=>a.at-b.at);
   }
+  let notificationListSignature='';
   function refreshNotifications(reference=new Date()){
     if(purgeFinishedPayments()){renderPayments();renderCalendar();}
     const enabled=true,schedule=notificationSchedule(reference),cutoff=reference.getTime()-62*86400000;
     const due=schedule.filter(n=>n.at<=reference.getTime()&&n.at>=cutoff&&n.at>=(Number(noticeState.startedAt)||0)&&n.at>(Number(noticeState.dismissedBefore)||0)&&!Object.hasOwn(noticeState.dismissed,n.id)).slice(-200).reverse();
     if(Number.isFinite(noticeState.welcomeAt)&&noticeState.welcomeAt<=reference.getTime()&&noticeState.welcomeAt>(Number(noticeState.dismissedBefore)||0)&&!Object.hasOwn(noticeState.dismissed,'welcome'))due.push({id:'welcome',at:noticeState.welcomeAt,body:calendarText('Hesap’a hoş geldiniz! Bölümlerin yanındaki ⓘ simgesine dokunarak kullanım açıklamalarını okuyabilirsiniz.','Welcome to Hesap! Tap the ⓘ icon beside a section heading to read how to use it.')});
     due.sort((a,b)=>b.at-a.at);
-    $('notification-list').replaceChildren();$('notifications-clear').hidden=!due.length;
-    if(!due.length){const p=document.createElement('p');p.className='empty';p.textContent='Henüz bir bildirimin yok.';$('notification-list').append(p);}
-    for(const n of due){const article=document.createElement('article');article.className='notification-item';const open=document.createElement('button');open.type='button';open.className='notification-content';open.dataset.openNotice=n.id;const date=document.createElement('small');date.textContent=cachedDateFormat(locale(),{day:'numeric',month:'long',year:'numeric'}).format(new Date(n.at));const text=document.createElement('p');text.dataset.userText='true';text.textContent=n.body;const remove=document.createElement('button');remove.type='button';remove.className='text-button notification-delete';remove.textContent='Sil';remove.setAttribute('aria-label',n.body+' bildirimini sil');remove.dataset.dismissNotice=n.id;open.append(text);article.append(date,open,remove);$('notification-list').append(article);}
+    $('notifications-clear').hidden=!due.length;
+    const listSignature=JSON.stringify([language,due.map(n=>[n.id,n.at,n.body])]);
+    if(listSignature!==notificationListSignature){
+      const fragment=document.createDocumentFragment();
+      if(!due.length){const p=document.createElement('p');p.className='empty';p.textContent=calendarText('Henüz bir bildirimin yok.','You have no notifications yet.');fragment.append(p);}
+      for(const n of due){const article=document.createElement('article');article.className='notification-item';const open=document.createElement('button');open.type='button';open.className='notification-content';open.dataset.openNotice=n.id;const date=document.createElement('small');date.textContent=cachedDateFormat(locale(),{day:'numeric',month:'long',year:'numeric'}).format(new Date(n.at));const text=document.createElement('p');text.dataset.userText='true';text.textContent=n.body;const remove=document.createElement('button');remove.type='button';remove.className='text-button notification-delete';remove.textContent=calendarText('Sil','Delete');remove.setAttribute('aria-label',n.body+calendarText(' bildirimini sil',': delete notification'));remove.dataset.dismissNotice=n.id;open.append(text);article.append(date,open,remove);fragment.append(article);}
+      $('notification-list').replaceChildren(fragment);
+      notificationListSignature=listSignature;
+    }
     if(!$('notifications-overlay').hidden){noticeState.readAt=reference.getTime();try{storeAppValue(NOTICE_KEY,JSON.stringify(noticeState));}catch{}}
     $('notification-dot').hidden=!due.some(n=>n.at>(Number(noticeState.readAt)||0));
     // Reserve six repeating backup reminders and up to 54 nearest payment/maturity reminders within the iOS limit.

@@ -18,6 +18,13 @@
     if(home && !document.getElementById('home').classList.contains('active')){home.click();return true;}
     return false;
   };
+  addEventListener('DOMContentLoaded',()=>{
+    const pages=Array.from(document.querySelectorAll('.account-overlay'));
+    const syncPages=()=>document.body.classList.toggle('android-page-open',pages.some(page=>!page.hidden));
+    const observer=new MutationObserver(syncPages);
+    for(const page of pages)observer.observe(page,{attributes:true,attributeFilter:['hidden']});
+    syncPages();
+  },{once:true});
   addEventListener('DOMContentLoaded',()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{sendTheme();window.webkit.messageHandlers.hesap.postMessage({action:'ready'});})),{once:true});
 })();
 // Keep the home-screen target widget on the active currency ledger.

@@ -3,3 +3,12 @@
 .account-overlay { background: var(--bg) !important; }
 /* Android WebView otherwise paints a blue tap rectangle over the newly opened page. */
 button, a, [role="button"] { -webkit-tap-highlight-color: transparent; }
+
+/* Hide only the underlay; opacity preserves layout and close-button focus restoration. */
+body.android-page-open > .app > header,
+body.android-page-open > .app > main,
+body.android-page-open .tabs {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: none !important;
+}

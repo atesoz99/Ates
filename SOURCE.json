@@ -2,12 +2,14 @@
   "prototype": "Hesap v529",
   "sha256": "a12e55342ba32658adfff7fdfaf12a52f45a2414a08a998720d86df44b53d98c",
   "applicationId": "com.ates.hesap",
-  "androidRevision": "v531",
+  "androidRevision": "v532",
   "androidChanges": [
     "Keep native splash until complete WebView frame; no blank loading frame or initial spinner; preserve theme and UI layout",
-    "Opaque Android full-page overlay backgrounds; remove blue WebView touch highlight while preserving focus outlines and page geometry"
+    "Opaque Android full-page overlay backgrounds; remove blue WebView touch highlight while preserving focus outlines and page geometry",
+    "Hide header/main/tabs under full-page dialogs without changing layout or focus; inline Android styles and version local asset URLs; preserve notification DOM when contents are unchanged; avoid redundant granted-permission callback"
   ],
-  "androidUiSha256": "9c05e9e5a696359b53da5bc9d6df68480c46c0a75f32445e3e052e4ef8c2be22",
+  "androidUiSha256": "588aa11f7d9d8d4eef794709fe6781ade174796784e53408074d8ed091c24e73",
   "iosReference": "Hesap v529",
-  "prototypeHtmlMatchesIos": true
+  "prototypeHtmlMatchesIos": false,
+  "androidHtmlSha256": "1e47aabc273b00c6085edbcd61e4d0c707ddb9443a82a57ae43a3d3304b73c9b"
 }
