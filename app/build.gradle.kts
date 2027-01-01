@@ -2,7 +2,7 @@ plugins { id("com.android.application"); id("org.jetbrains.kotlin.android") }
 android {
     namespace = "com.atesoz.vocab"
     compileSdk = 36
-    defaultConfig { applicationId = "com.atesoz.vocab"; minSdk = 24; targetSdk = 36; versionCode = 4; versionName = "1.0" }
+    defaultConfig { applicationId = "com.atesoz.vocab"; minSdk = 24; targetSdk = 36; versionCode = 5; versionName = "1.0" }
     testOptions { unitTests.isIncludeAndroidResources = true }
     buildFeatures { buildConfig = true }
     buildTypes { release { isMinifyEnabled = false; proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro") } }

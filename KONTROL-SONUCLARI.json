@@ -36,14 +36,14 @@
   "physicalAndroidDeviceTest": false,
   "emulatorTest": false,
   "releaseSigning": "Unsigned; sign with your own upload key in Android Studio",
-  "package": "package: name='com.atesoz.vocab' versionCode='4' versionName='1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+  "package": "package: name='com.atesoz.vocab' versionCode='5' versionName='1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
   "apkSignatureValid": true,
   "apk16KBZipAlignment": true,
   "apkAssetsMatchSource": true,
   "aabAssetsMatchSource": true,
-  "apkSha256": "f92cbfe80ac41b6a907740e39f2871796f6a1499f7ba6e31d2015971a7ae0390",
-  "aabSha256": "1189e80359cbc4121f7179a6f5f674a83fe4537abfe3525f854e97ba72fa5b97",
-  "androidRevision": "v229",
+  "apkSha256": "ef42a77062cc02c6a0311970ea687966e36b7e8cb571c33bcccae76b24faf614",
+  "aabSha256": "8f8c3aa45be6254acdfc14d8fb9af2508ddbcb048a9528bbb838543fbea51930",
+  "androidRevision": "v230",
   "windowPaddingRegressionTest": "Old inset drawable: 24 pixels per side; new launch drawable: zero pixels per side (Android API 28 Robolectric).",
   "startupThemes": [
     {
@@ -89,7 +89,7 @@
       "height": 38
     }
   ],
-  "versionCode": 4,
+  "versionCode": 5,
   "keyboardTest": {
     "htmlUnchanged": true,
     "cases": [
@@ -204,7 +204,301 @@
     ],
     "errors": []
   },
-  "prototypeHtmlUnchanged": true,
+  "prototypeHtmlUnchanged": false,
   "physicalDeviceTested": false,
-  "build": "passed"
+  "build": "passed",
+  "counterTest": {
+    "cases": [
+      {
+        "platform": "android",
+        "language": "tr",
+        "count": 0,
+        "word": "0 kelime",
+        "set": "0 set",
+        "note": "0 not"
+      },
+      {
+        "platform": "android",
+        "language": "tr",
+        "count": 1,
+        "word": "1 kelime",
+        "set": "1 set",
+        "note": "1 not"
+      },
+      {
+        "platform": "android",
+        "language": "tr",
+        "count": 20,
+        "word": "20 kelime",
+        "set": "20 set",
+        "note": "20 not"
+      },
+      {
+        "platform": "android",
+        "language": "en",
+        "count": 0,
+        "word": "0 words",
+        "set": "0 sets",
+        "note": "0 notes"
+      },
+      {
+        "platform": "android",
+        "language": "en",
+        "count": 1,
+        "word": "1 word",
+        "set": "1 set",
+        "note": "1 note"
+      },
+      {
+        "platform": "android",
+        "language": "en",
+        "count": 20,
+        "word": "20 words",
+        "set": "20 sets",
+        "note": "20 notes"
+      },
+      {
+        "platform": "android",
+        "language": "de",
+        "count": 0,
+        "word": "0 Wörter",
+        "set": "0 Lernsets",
+        "note": "0 Notizen"
+      },
+      {
+        "platform": "android",
+        "language": "de",
+        "count": 1,
+        "word": "1 Wort",
+        "set": "1 Lernset",
+        "note": "1 Notiz"
+      },
+      {
+        "platform": "android",
+        "language": "de",
+        "count": 20,
+        "word": "20 Wörter",
+        "set": "20 Lernsets",
+        "note": "20 Notizen"
+      },
+      {
+        "platform": "android",
+        "language": "fr",
+        "count": 0,
+        "word": "0 mots",
+        "set": "0 listes",
+        "note": "0 notes"
+      },
+      {
+        "platform": "android",
+        "language": "fr",
+        "count": 1,
+        "word": "1 mot",
+        "set": "1 liste",
+        "note": "1 note"
+      },
+      {
+        "platform": "android",
+        "language": "fr",
+        "count": 20,
+        "word": "20 mots",
+        "set": "20 listes",
+        "note": "20 notes"
+      },
+      {
+        "platform": "android",
+        "language": "it",
+        "count": 0,
+        "word": "0 parole",
+        "set": "0 set",
+        "note": "0 note"
+      },
+      {
+        "platform": "android",
+        "language": "it",
+        "count": 1,
+        "word": "1 parola",
+        "set": "1 set",
+        "note": "1 nota"
+      },
+      {
+        "platform": "android",
+        "language": "it",
+        "count": 20,
+        "word": "20 parole",
+        "set": "20 set",
+        "note": "20 note"
+      },
+      {
+        "platform": "android",
+        "language": "es",
+        "count": 0,
+        "word": "0 palabras",
+        "set": "0 conjuntos",
+        "note": "0 notas"
+      },
+      {
+        "platform": "android",
+        "language": "es",
+        "count": 1,
+        "word": "1 palabra",
+        "set": "1 conjunto",
+        "note": "1 nota"
+      },
+      {
+        "platform": "android",
+        "language": "es",
+        "count": 20,
+        "word": "20 palabras",
+        "set": "20 conjuntos",
+        "note": "20 notas"
+      },
+      {
+        "platform": "ios",
+        "language": "tr",
+        "count": 0,
+        "word": "0 kelime",
+        "set": "0 set",
+        "note": "0 not"
+      },
+      {
+        "platform": "ios",
+        "language": "tr",
+        "count": 1,
+        "word": "1 kelime",
+        "set": "1 set",
+        "note": "1 not"
+      },
+      {
+        "platform": "ios",
+        "language": "tr",
+        "count": 20,
+        "word": "20 kelime",
+        "set": "20 set",
+        "note": "20 not"
+      },
+      {
+        "platform": "ios",
+        "language": "en",
+        "count": 0,
+        "word": "0 words",
+        "set": "0 sets",
+        "note": "0 notes"
+      },
+      {
+        "platform": "ios",
+        "language": "en",
+        "count": 1,
+        "word": "1 word",
+        "set": "1 set",
+        "note": "1 note"
+      },
+      {
+        "platform": "ios",
+        "language": "en",
+        "count": 20,
+        "word": "20 words",
+        "set": "20 sets",
+        "note": "20 notes"
+      },
+      {
+        "platform": "ios",
+        "language": "de",
+        "count": 0,
+        "word": "0 Wörter",
+        "set": "0 Lernsets",
+        "note": "0 Notizen"
+      },
+      {
+        "platform": "ios",
+        "language": "de",
+        "count": 1,
+        "word": "1 Wort",
+        "set": "1 Lernset",
+        "note": "1 Notiz"
+      },
+      {
+        "platform": "ios",
+        "language": "de",
+        "count": 20,
+        "word": "20 Wörter",
+        "set": "20 Lernsets",
+        "note": "20 Notizen"
+      },
+      {
+        "platform": "ios",
+        "language": "fr",
+        "count": 0,
+        "word": "0 mots",
+        "set": "0 listes",
+        "note": "0 notes"
+      },
+      {
+        "platform": "ios",
+        "language": "fr",
+        "count": 1,
+        "word": "1 mot",
+        "set": "1 liste",
+        "note": "1 note"
+      },
+      {
+        "platform": "ios",
+        "language": "fr",
+        "count": 20,
+        "word": "20 mots",
+        "set": "20 listes",
+        "note": "20 notes"
+      },
+      {
+        "platform": "ios",
+        "language": "it",
+        "count": 0,
+        "word": "0 parole",
+        "set": "0 set",
+        "note": "0 note"
+      },
+      {
+        "platform": "ios",
+        "language": "it",
+        "count": 1,
+        "word": "1 parola",
+        "set": "1 set",
+        "note": "1 nota"
+      },
+      {
+        "platform": "ios",
+        "language": "it",
+        "count": 20,
+        "word": "20 parole",
+        "set": "20 set",
+        "note": "20 note"
+      },
+      {
+        "platform": "ios",
+        "language": "es",
+        "count": 0,
+        "word": "0 palabras",
+        "set": "0 conjuntos",
+        "note": "0 notas"
+      },
+      {
+        "platform": "ios",
+        "language": "es",
+        "count": 1,
+        "word": "1 palabra",
+        "set": "1 conjunto",
+        "note": "1 nota"
+      },
+      {
+        "platform": "ios",
+        "language": "es",
+        "count": 20,
+        "word": "20 palabras",
+        "set": "20 conjuntos",
+        "note": "20 notas"
+      }
+    ],
+    "errors": []
+  },
+  "counterOnlyHtmlChange": true
 }

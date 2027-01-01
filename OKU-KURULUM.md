@@ -53,3 +53,7 @@ Android ve HTML açılış ekranlarının art arda görünmesi kaldırıldı. Ya
 ## v229 düzeltmesi
 
 Android geri tuşuyla klavye kapatıldığında alan odakta kaldığı için alt menünün gizli kalması düzeltildi. Klavye görünürlüğü yerel Android IME bilgisinden alınır; arama, kelime ve not ekranlarında menü ile kaydetme düğmeleri geri gelir. Yazılan metin ve odak korunur. HTML prototipi değiştirilmedi. versionCode: 4.
+
+## v230 düzeltmesi
+
+Kelime, set ve not sayaçları aynı yazım biçimine getirildi (ör. 20 kelime, 3 set, 5 not). Diğer dillerin tekil/çoğul ve yazım kuralları korunur. Önceki Android klavye düzeltmesi dahildir. versionCode: 5.

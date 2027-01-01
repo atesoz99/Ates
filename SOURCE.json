@@ -1,7 +1,7 @@
 {
-  "prototype": "Vocab v226",
-  "sourceSha256": "5c265689d99be59069872bc6831d9ec012714dcaca2d6e048d0d8d929b924d88",
-  "androidSha256": "309fe36fc93cf8323858b17e0cfd1034e87419ef0319e27224d09287652b0e41",
+  "prototype": "Vocab v230",
+  "sourceSha256": "7f74d1843eda11d9ffbaa73b62caf5ea3a95acbc58558d39e4fe546b0e4a7c88",
+  "androidSha256": "e98ecf43d029b851bc1b0993783f15081f224714d4d141eea3bfd23a7833d53c",
   "applicationId": "com.atesoz.vocab",
   "androidChanges": [
     "Removed Hesap promotion",
@@ -10,8 +10,9 @@
     "Remove splash drawable padding from window; transparent white glyph shared by native and HTML splash; unchanged bottom navigation dimensions",
     "Single native splash: remove HTML opening cover and minimum delay; wait for WebView visual state before first Activity draw; preserve blue system bars until reveal",
     "Reduce header language flag from 20px to 18px; button and touch target unchanged",
-    "Use native Android IME visibility to restore navigation and save controls after the keyboard is dismissed while an input remains focused; HTML unchanged"
+    "Use native Android IME visibility to restore navigation and save controls after the keyboard is dismissed while an input remains focused; HTML unchanged",
+    "Consistent lowercase word/set/note count labels; preserve German noun capitalization and localized singular/plural forms"
   ],
-  "androidRevision": "v229",
-  "versionCode": 4
+  "androidRevision": "v230",
+  "versionCode": 5
 }
