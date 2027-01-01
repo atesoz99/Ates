@@ -76,6 +76,95 @@
     "physicalDeviceTested": false
   },
   "build": "passed",
-  "unitTests": 5,
-  "lintErrors": 0
+  "unitTests": [
+    {
+      "name": "com.ates.hesap.AndroidPageAssetsTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0"
+    },
+    {
+      "name": "com.ates.hesap.RulesTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0"
+    },
+    {
+      "name": "com.ates.hesap.LaunchGateTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0"
+    }
+  ],
+  "lintErrors": 0,
+  "androidRevision": "v533",
+  "versionCode": 7,
+  "prototypeHtmlUnchanged": true,
+  "keyboardTest": {
+    "hesap": [
+      {
+        "width": 360,
+        "theme": "light",
+        "oldBugReproduced": true,
+        "nativeFix": true,
+        "typing": true,
+        "menuRestored": true
+      },
+      {
+        "width": 360,
+        "theme": "white",
+        "oldBugReproduced": true,
+        "nativeFix": true,
+        "typing": true,
+        "menuRestored": true
+      },
+      {
+        "width": 360,
+        "theme": "dark",
+        "oldBugReproduced": true,
+        "nativeFix": true,
+        "typing": true,
+        "menuRestored": true
+      },
+      {
+        "width": 393,
+        "theme": "light",
+        "oldBugReproduced": true,
+        "nativeFix": true,
+        "typing": true,
+        "menuRestored": true
+      },
+      {
+        "width": 393,
+        "theme": "white",
+        "oldBugReproduced": true,
+        "nativeFix": true,
+        "typing": true,
+        "menuRestored": true
+      },
+      {
+        "width": 393,
+        "theme": "dark",
+        "oldBugReproduced": true,
+        "nativeFix": true,
+        "typing": true,
+        "menuRestored": true
+      }
+    ],
+    "vocab": [
+      {
+        "keyboardDismissedWhileFieldFocused": "menu remains hidden",
+        "nativeBackClearsHtmlKeyboardState": false
+      },
+      {
+        "sameResizeGuardWorks": true,
+        "menuRestoredAfterBlur": true,
+        "sourceChanged": false
+      }
+    ],
+    "errors": []
+  },
+  "apkSha256": "ce7621e1d85d6de9b89f5ca052ca2d3250c6043eca72af1b6880943ee0b9ba2f",
+  "aabSha256": "62cc9eaee73fc10001a6eb1f88413081260b5d28fdceb891ceeaac3fa168f947",
+  "package": "package: name='com.ates.hesap' versionCode='7' versionName='1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'"
 }

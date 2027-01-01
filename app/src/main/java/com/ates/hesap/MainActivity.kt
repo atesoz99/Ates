@@ -57,6 +57,7 @@ class MainActivity : ComponentActivity() {
     private var importing = false
     private var pendingNotice: String? = null
     private var generation = 0
+    private var keyboardVisible: Boolean? = null
     private var resetId: String? = null
     private var dateDialog: DatePickerDialog? = null
     private val prefs by lazy { getSharedPreferences("hesap_native", MODE_PRIVATE) }
@@ -97,6 +98,7 @@ class MainActivity : ComponentActivity() {
         ViewCompat.setOnApplyWindowInsetsListener(root) { view, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
             val keyboard = insets.getInsets(WindowInsetsCompat.Type.ime())
+            syncKeyboardState(insets.isVisible(WindowInsetsCompat.Type.ime()))
             view.setPadding(bars.left, bars.top, bars.right, maxOf(bars.bottom, keyboard.bottom))
             // Native padding owns system bars and IME; do not pass the same insets to WebView.
             WindowInsetsCompat.CONSUMED
@@ -150,7 +152,10 @@ class MainActivity : ComponentActivity() {
             }
             override fun onPageStarted(view: WebView?, url: String?, favicon: android.graphics.Bitmap?) { ready = false; generation++ }
             override fun onPageFinished(view: WebView?, url: String?) {
-                if (url == APP_URL) { pageReady(); requestContentReveal() }
+                if (url == APP_URL) {
+                    syncKeyboardState(ViewCompat.getRootWindowInsets(root)?.isVisible(WindowInsetsCompat.Type.ime()) == true, force = true)
+                    pageReady(); requestContentReveal()
+                }
             }
             override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
                 if (request.isForMainFrame) showLoadError(text("Uygulama açılamadı. Tekrar denemek için dokunun.", "Unable to open the app. Tap to retry."))
@@ -207,6 +212,12 @@ class MainActivity : ComponentActivity() {
         root.setBackgroundColor(background); web.setBackgroundColor(background)
         errorView.setBackgroundColor(background); errorView.setTextColor(if (dark) Color.WHITE else Color.BLACK)
         WindowCompat.getInsetsController(window, root).apply { isAppearanceLightStatusBars = launchGate.isOpen && !dark; isAppearanceLightNavigationBars = launchGate.isOpen && !dark }
+    }
+    // Android resizes both JS viewports together; use IME visibility instead of their height difference.
+    private fun syncKeyboardState(visible: Boolean, force: Boolean = false) {
+        if (!force && keyboardVisible == visible) return
+        keyboardVisible = visible
+        web.evaluateJavascript("document.documentElement.classList.toggle('android-ime-open', $visible);if(!$visible)document.documentElement.classList.remove('keyboard-open');", null)
     }
     private fun deliver(payload: JSONObject) {
         if (isFinishing || isDestroyed || !ready) return

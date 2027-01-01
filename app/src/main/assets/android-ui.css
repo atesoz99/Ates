@@ -12,3 +12,9 @@ body.android-page-open .tabs {
     pointer-events: none !important;
     transition: none !important;
 }
+
+/* Keep navigation behind the keyboard even when WebView viewport heights shrink together. */
+html.android-ime-open .tabs {
+    visibility: hidden !important;
+    pointer-events: none !important;
+}

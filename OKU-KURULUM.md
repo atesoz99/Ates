@@ -49,3 +49,7 @@ Tam sayfa pencerelerin kenarlarında ana ekranın ve alt menünün görünmesi o
 ## Android v532
 
 Pencere açıkken arkadaki ana ekran, başlık ve alt menü çizilmez; yerleşim ölçüleri korunur. Android stilleri doğrudan sayfaya eklenir ve kaynak adresleri sürümle yenilenir. Bildirim listesi ancak içeriği değiştiğinde, tek işlemle güncellenir; zaten verilmiş izin ikinci çizimi tetiklemez. Gerçek izin değişiklikleri ve bildirim planlaması korunur. versionCode: 6.
+
+## Android v533
+
+Klavye açılınca alt menünün klavyenin üstüne yükselmesi, Android IME görünürlüğüyle giderildi. Klavye kapanınca menü geri gelir. HTML prototipi değişmedi. 1–13. sürüm yedeklerini içe aktarma düzeltmesi de dahildir. versionCode: 7.
