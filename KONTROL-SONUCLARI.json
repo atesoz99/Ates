@@ -29,13 +29,13 @@
   "physicalAndroidDeviceTest": false,
   "emulatorTest": false,
   "releaseSigning": "Unsigned; sign with your own upload key in Android Studio",
-  "package": "package: name='com.ates.hesap' versionCode='4' versionName='1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+  "package": "package: name='com.ates.hesap' versionCode='5' versionName='1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
   "apkSignatureValid": true,
   "apk16KBZipAlignment": true,
   "apkAssetsMatchSource": true,
   "aabAssetsMatchSource": true,
-  "apkSha256": "c90246838d1fc7577144f3e0446f7b3f3e0e1f4a493290a92628fa823310c8ed",
-  "aabSha256": "244c08a07374c97c9f517b43659c4fdf96d00e9c0d7fedc152addb8446111b3b",
+  "apkSha256": "8de39690a063d930067ac9a0f71f132a9c6f71272672c163116c7c91d3c8fb0b",
+  "aabSha256": "d3f8dc487183c265d09486e22c99d2d44ecdbb97423b20f01fe77ec4e6c71c30",
   "layoutChange": {
     "checks": [
       {
@@ -114,10 +114,91 @@
     "recordHidesPlaceholder": true,
     "runtimeErrors": []
   },
-  "androidRevision": "v530",
+  "androidRevision": "v531",
   "singleNativeSplash": true,
   "activityDrawWaitsForWebViewVisualCommit": true,
   "systemBarsKeepLaunchColorUntilReveal": true,
   "initialSpinnerRemoved": true,
-  "prototypeHtmlUnchanged": true
+  "prototypeHtmlUnchanged": true,
+  "dialogUiCheck": {
+    "cases": [
+      {
+        "width": 360,
+        "theme": "light",
+        "opaquePages": 17,
+        "pageGeometryUnchanged": true,
+        "transparentTouchHighlight": true,
+        "inboxTapAndClose": true
+      },
+      {
+        "width": 360,
+        "theme": "white",
+        "opaquePages": 17,
+        "pageGeometryUnchanged": true,
+        "transparentTouchHighlight": true,
+        "inboxTapAndClose": true
+      },
+      {
+        "width": 360,
+        "theme": "dark",
+        "opaquePages": 17,
+        "pageGeometryUnchanged": true,
+        "transparentTouchHighlight": true,
+        "inboxTapAndClose": true
+      },
+      {
+        "width": 393,
+        "theme": "light",
+        "opaquePages": 17,
+        "pageGeometryUnchanged": true,
+        "transparentTouchHighlight": true,
+        "inboxTapAndClose": true
+      },
+      {
+        "width": 393,
+        "theme": "white",
+        "opaquePages": 17,
+        "pageGeometryUnchanged": true,
+        "transparentTouchHighlight": true,
+        "inboxTapAndClose": true
+      },
+      {
+        "width": 393,
+        "theme": "dark",
+        "opaquePages": 17,
+        "pageGeometryUnchanged": true,
+        "transparentTouchHighlight": true,
+        "inboxTapAndClose": true
+      },
+      {
+        "width": 500,
+        "theme": "light",
+        "opaquePages": 17,
+        "pageGeometryUnchanged": true,
+        "transparentTouchHighlight": true,
+        "inboxTapAndClose": true
+      },
+      {
+        "width": 500,
+        "theme": "white",
+        "opaquePages": 17,
+        "pageGeometryUnchanged": true,
+        "transparentTouchHighlight": true,
+        "inboxTapAndClose": true
+      },
+      {
+        "width": 500,
+        "theme": "dark",
+        "opaquePages": 17,
+        "pageGeometryUnchanged": true,
+        "transparentTouchHighlight": true,
+        "inboxTapAndClose": true
+      }
+    ],
+    "backgroundPixelCheck": true,
+    "runtimeErrors": [],
+    "menuAndCalendarOpenClose": true,
+    "keyboardFocusPreserved": true
+  },
+  "prototypeHtmlMatchesIos": true
 }

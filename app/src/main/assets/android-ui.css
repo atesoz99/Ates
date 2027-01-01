@@ -1,1 +1,5 @@
 /* Native insets are handled by the host. Preserve prototype typography and layout. */
+/* Full-page dialogs must cover the home header and tabs at their padded edges. */
+.account-overlay { background: var(--bg) !important; }
+/* Android WebView otherwise paints a blue tap rectangle over the newly opened page. */
+button, a, [role="button"] { -webkit-tap-highlight-color: transparent; }

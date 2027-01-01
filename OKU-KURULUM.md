@@ -41,3 +41,7 @@ Paket adı/applicationId, Play Console kaydıyla aynı olmalıdır. `versionCode
 ## Android v530
 
 Açılış logosundan sonra görünen boş ekran ve dönen yükleme göstergesi kaldırıldı. Android açılış ekranı ilk WebView karesi hazır olana kadar korunur. Sistem çubukları da bu sırada açılış renginde kalır. Ana ekran ölçüleri ve finans hesaplamaları değiştirilmedi. versionCode: 4.
+
+## Android v531
+
+Tam sayfa pencerelerin kenarlarında ana ekranın ve alt menünün görünmesi opak Android arka planıyla giderildi. Bildirim düğmesine dokununca yeni sayfanın üstünde beliren mavi WebView dokunma vurgusu kaldırıldı. Klavye odak çerçeveleri, sayfa ölçüleri ve finans hesaplamaları aynı kaldı. versionCode: 5.
