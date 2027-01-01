@@ -62,6 +62,7 @@ class MainActivity : ComponentActivity() {
     private var pendingSpeech: Pair<String,String>? = null
     private val recognizerLazy = lazy { TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS) }
     private val recognizer by recognizerLazy
+    private var keyboardVisible: Boolean? = null
     private val prefs by lazy { getSharedPreferences("vocab_native", MODE_PRIVATE) }
 
     private val exportPicker = registerForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
@@ -104,6 +105,7 @@ class MainActivity : ComponentActivity() {
         ViewCompat.setOnApplyWindowInsetsListener(root){view,insets ->
             val bars=insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
             val ime=insets.getInsets(WindowInsetsCompat.Type.ime())
+            syncKeyboardState(insets.isVisible(WindowInsetsCompat.Type.ime()))
             view.setPadding(bars.left,bars.top,bars.right,maxOf(bars.bottom,ime.bottom))
             WindowInsetsCompat.CONSUMED
         }
@@ -130,7 +132,10 @@ class MainActivity : ComponentActivity() {
             override fun shouldInterceptRequest(view:WebView,request:WebResourceRequest):WebResourceResponse = loader.shouldInterceptRequest(request.url)?:WebResourceResponse("text/plain","UTF-8",403,"Blocked",emptyMap(),ByteArrayInputStream(ByteArray(0)))
             override fun shouldOverrideUrlLoading(view:WebView,request:WebResourceRequest):Boolean{if(request.isForMainFrame&&request.url.toString()==APP_URL)return false;if(request.isForMainFrame)openExternal(request.url);return true}
             override fun onPageStarted(view:WebView?,url:String?,icon:android.graphics.Bitmap?){ready=false}
-            override fun onPageFinished(view:WebView?,url:String?){if(url==APP_URL){pageReady();requestContentReveal()}}
+            override fun onPageFinished(view:WebView?,url:String?){if(url==APP_URL){
+                syncKeyboardState(ViewCompat.getRootWindowInsets(root)?.isVisible(WindowInsetsCompat.Type.ime())==true,force=true)
+                pageReady();requestContentReveal()
+            }}
             override fun onReceivedError(view:WebView,request:WebResourceRequest,error:WebResourceError){if(request.isForMainFrame)showError(text("Uygulama açılamadı. Tekrar denemek için dokunun.","Unable to open the app. Tap to retry."))}
             override fun onRenderProcessGone(view:WebView,detail:RenderProcessGoneDetail):Boolean{ready=false;view.destroy();recreate();return true}
         }
@@ -146,6 +151,12 @@ class MainActivity : ComponentActivity() {
         }
         web.loadUrl(APP_URL)
         tts=TextToSpeech(this){status -> speechReady=status==TextToSpeech.SUCCESS;if(speechReady){tts?.setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build());pendingSpeech?.let{pendingSpeech=null;speak(it.first,it.second)}}}
+    }
+    // A dismissed Android IME can leave its input focused; native visibility owns the keyboard class.
+    private fun syncKeyboardState(visible:Boolean,force:Boolean=false){
+        if(!force&&keyboardVisible==visible)return
+        keyboardVisible=visible
+        web.evaluateJavascript("document.documentElement.classList.toggle('keyboard-open', $visible);",null)
     }
     private fun text(tr:String,en:String)=if(english)en else tr
     private fun showError(message:String){errorView.text=message;errorView.visibility=View.VISIBLE;revealContent()}

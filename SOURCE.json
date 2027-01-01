@@ -9,7 +9,9 @@
     "Android bridge injected by the host",
     "Remove splash drawable padding from window; transparent white glyph shared by native and HTML splash; unchanged bottom navigation dimensions",
     "Single native splash: remove HTML opening cover and minimum delay; wait for WebView visual state before first Activity draw; preserve blue system bars until reveal",
-    "Reduce header language flag from 20px to 18px; button and touch target unchanged"
+    "Reduce header language flag from 20px to 18px; button and touch target unchanged",
+    "Use native Android IME visibility to restore navigation and save controls after the keyboard is dismissed while an input remains focused; HTML unchanged"
   ],
-  "androidRevision": "v228"
+  "androidRevision": "v229",
+  "versionCode": 4
 }

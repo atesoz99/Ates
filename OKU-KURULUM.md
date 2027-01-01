@@ -49,3 +49,7 @@ Açılış simgesindeki inset kaldırıldı; pencere içeriğinin etrafında 24 
 Android ve HTML açılış ekranlarının art arda görünmesi kaldırıldı. Yalnızca Android açılış ekranı kullanılır; WebView ilk tam karesinin hazır olduğunu bildirene kadar ana pencerenin çizimi bekletilir. Üst ve alt sistem çubukları da bu sırada mavi kalır. Ek 600 ms bekleme ve ikinci logo ekranı kaldırıldı. Ana ekranın ve alt menünün ölçüleri değiştirilmedi. versionCode: 3.
 
 Üst sağdaki dil bayrağı 20 px yerine 18 px gösterilir. Düğmenin çapı ve dokunma alanı aynı kalır.
+
+## v229 düzeltmesi
+
+Android geri tuşuyla klavye kapatıldığında alan odakta kaldığı için alt menünün gizli kalması düzeltildi. Klavye görünürlüğü yerel Android IME bilgisinden alınır; arama, kelime ve not ekranlarında menü ile kaydetme düğmeleri geri gelir. Yazılan metin ve odak korunur. HTML prototipi değiştirilmedi. versionCode: 4.

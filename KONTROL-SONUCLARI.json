@@ -36,14 +36,14 @@
   "physicalAndroidDeviceTest": false,
   "emulatorTest": false,
   "releaseSigning": "Unsigned; sign with your own upload key in Android Studio",
-  "package": "package: name='com.atesoz.vocab' versionCode='3' versionName='1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+  "package": "package: name='com.atesoz.vocab' versionCode='4' versionName='1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
   "apkSignatureValid": true,
   "apk16KBZipAlignment": true,
   "apkAssetsMatchSource": true,
   "aabAssetsMatchSource": true,
-  "apkSha256": "0c94358607f7cc0d9c17fe4b60cce2ee8ae4bd750e7465aedc198b847aecb5b8",
-  "aabSha256": "7cda4a5ea784bd01af2e18ba1cf502e4711499fa44e27621f34dec2080583ce7",
-  "androidRevision": "v228",
+  "apkSha256": "f92cbfe80ac41b6a907740e39f2871796f6a1499f7ba6e31d2015971a7ae0390",
+  "aabSha256": "1189e80359cbc4121f7179a6f5f674a83fe4537abfe3525f854e97ba72fa5b97",
+  "androidRevision": "v229",
   "windowPaddingRegressionTest": "Old inset drawable: 24 pixels per side; new launch drawable: zero pixels per side (Android API 28 Robolectric).",
   "startupThemes": [
     {
@@ -88,5 +88,123 @@
       "width": 38,
       "height": 38
     }
-  ]
+  ],
+  "versionCode": 4,
+  "keyboardTest": {
+    "htmlUnchanged": true,
+    "cases": [
+      {
+        "width": 360,
+        "lang": "tr",
+        "kind": "search",
+        "oldProblemReproduced": true,
+        "nativeHideRestoresNavigation": true,
+        "textAndFocusPreserved": true,
+        "reopenWorks": true
+      },
+      {
+        "width": 360,
+        "lang": "tr",
+        "kind": "word",
+        "oldProblemReproduced": true,
+        "nativeHideRestoresNavigation": true,
+        "textAndFocusPreserved": true,
+        "reopenWorks": true
+      },
+      {
+        "width": 360,
+        "lang": "tr",
+        "kind": "note",
+        "oldProblemReproduced": true,
+        "nativeHideRestoresNavigation": true,
+        "textAndFocusPreserved": true,
+        "reopenWorks": true
+      },
+      {
+        "width": 360,
+        "lang": "en",
+        "kind": "search",
+        "oldProblemReproduced": true,
+        "nativeHideRestoresNavigation": true,
+        "textAndFocusPreserved": true,
+        "reopenWorks": true
+      },
+      {
+        "width": 360,
+        "lang": "en",
+        "kind": "word",
+        "oldProblemReproduced": true,
+        "nativeHideRestoresNavigation": true,
+        "textAndFocusPreserved": true,
+        "reopenWorks": true
+      },
+      {
+        "width": 360,
+        "lang": "en",
+        "kind": "note",
+        "oldProblemReproduced": true,
+        "nativeHideRestoresNavigation": true,
+        "textAndFocusPreserved": true,
+        "reopenWorks": true
+      },
+      {
+        "width": 393,
+        "lang": "tr",
+        "kind": "search",
+        "oldProblemReproduced": true,
+        "nativeHideRestoresNavigation": true,
+        "textAndFocusPreserved": true,
+        "reopenWorks": true
+      },
+      {
+        "width": 393,
+        "lang": "tr",
+        "kind": "word",
+        "oldProblemReproduced": true,
+        "nativeHideRestoresNavigation": true,
+        "textAndFocusPreserved": true,
+        "reopenWorks": true
+      },
+      {
+        "width": 393,
+        "lang": "tr",
+        "kind": "note",
+        "oldProblemReproduced": true,
+        "nativeHideRestoresNavigation": true,
+        "textAndFocusPreserved": true,
+        "reopenWorks": true
+      },
+      {
+        "width": 393,
+        "lang": "en",
+        "kind": "search",
+        "oldProblemReproduced": true,
+        "nativeHideRestoresNavigation": true,
+        "textAndFocusPreserved": true,
+        "reopenWorks": true
+      },
+      {
+        "width": 393,
+        "lang": "en",
+        "kind": "word",
+        "oldProblemReproduced": true,
+        "nativeHideRestoresNavigation": true,
+        "textAndFocusPreserved": true,
+        "reopenWorks": true
+      },
+      {
+        "width": 393,
+        "lang": "en",
+        "kind": "note",
+        "oldProblemReproduced": true,
+        "nativeHideRestoresNavigation": true,
+        "textAndFocusPreserved": true,
+        "reopenWorks": true
+      }
+    ],
+    "errors": []
+  },
+  "prototypeHtmlUnchanged": true,
+  "physicalDeviceTested": false,
+  "build": "passed"
 }
