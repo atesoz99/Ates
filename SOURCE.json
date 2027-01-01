@@ -1,19 +1,20 @@
 {
-  "prototype": "Hesap v529",
-  "sha256": "a12e55342ba32658adfff7fdfaf12a52f45a2414a08a998720d86df44b53d98c",
+  "prototype": "Hesap v535",
+  "sha256": "0b86da432375837abec2b445b835ecd3ccd7df4f3379ae3391371b907b7c2941",
   "applicationId": "com.ates.hesap",
-  "androidRevision": "v534",
+  "androidRevision": "v535",
   "androidChanges": [
     "Keep native splash until complete WebView frame; no blank loading frame or initial spinner; preserve theme and UI layout",
     "Opaque Android full-page overlay backgrounds; remove blue WebView touch highlight while preserving focus outlines and page geometry",
     "Hide header/main/tabs under full-page dialogs without changing layout or focus; inline Android styles and version local asset URLs; preserve notification DOM when contents are unchanged; avoid redundant granted-permission callback",
     "Accept Hesap backup versions 1 through 13; preserve HTML backup validation",
     "Use Android IME visibility to hide bottom navigation while the keyboard is open; restore navigation when dismissed; prototype HTML unchanged",
-    "Disable native button appearance and pointer focus/tap highlight on circular header controls; keep keyboard focus indication and original HTML/layout"
+    "Disable native button appearance and pointer focus/tap highlight on circular header controls; keep keyboard focus indication and original HTML/layout",
+    "Normalize old/current monthly-payment starts to Next payment when editing/saving; preserve future starts, end months and annual dates"
   ],
   "androidUiSha256": "a2fbb246844c1f7a01a728016013edd1558071c40b1aca42129a1d7936536799",
-  "iosReference": "Hesap v529",
+  "iosReference": "Hesap v535",
   "prototypeHtmlMatchesIos": false,
-  "androidHtmlSha256": "1e47aabc273b00c6085edbcd61e4d0c707ddb9443a82a57ae43a3d3304b73c9b",
-  "versionCode": 8
+  "androidHtmlSha256": "4cb09a3e7c79c04b2d2bf3a0d9fffd005356655c2902378d8cd1ae0352081ed3",
+  "versionCode": 9
 }

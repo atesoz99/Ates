@@ -57,3 +57,7 @@ Klavye açılınca alt menünün klavyenin üstüne yükselmesi, Android IME gö
 ## Android v534
 
 Üstteki yuvarlak düğmelerde Android’in yerel basılma görünümü kapatıldı. Dokunma sırasında düğme ve SVG alt öğelerindeki vurgu şeffaflaştırıldı; dokunmayla oluşan odak çerçevesi kaldırıldı. Klavyeyle gezinmenin odak göstergesi korunur. HTML prototipi ve düğmelerin ölçüleri değiştirilmedi. versionCode: 8.
+
+## Android v535
+
+Aylık ödeme düzenlemesinde geçmiş veya içinde bulunulan aya ait başlangıçlar En Yakın Gün olarak açılır. Kaydetme sırasında tekrar kontrol edilerek eski ayın kayda geri yazılması önlenir. Gelecek başlangıçlar, bitiş ayları ve yıllık ödemeler korunur; kaydetmeden kapatma kaydı değiştirmez. versionCode: 9.

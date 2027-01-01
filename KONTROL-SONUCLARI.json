@@ -97,9 +97,9 @@
     }
   ],
   "lintErrors": 0,
-  "androidRevision": "v534",
-  "versionCode": 8,
-  "prototypeHtmlUnchanged": true,
+  "androidRevision": "v535",
+  "versionCode": 9,
+  "prototypeHtmlUnchanged": false,
   "keyboardTest": {
     "hesap": [
       {
@@ -164,9 +164,9 @@
     ],
     "errors": []
   },
-  "apkSha256": "2b033a1c024376409fa9bc798883106898dca329976fca22da964e13eadcb45b",
-  "aabSha256": "167b75ba631db5450f3082f016531ee9d8502fedc29d916269b86c60940693b1",
-  "package": "package: name='com.ates.hesap' versionCode='8' versionName='1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+  "apkSha256": "396296185f7abb94b601e71cefff136fce4f1e6f0586501793d428aada7ad7c8",
+  "aabSha256": "86476144399ab167d8b3a276c6ada6b899fe0d964739422029a7ccc1d8f3d64b",
+  "package": "package: name='com.ates.hesap' versionCode='9' versionName='1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
   "headerTouchTest": {
     "cases": [
       {
@@ -415,6 +415,268 @@
       }
     ],
     "htmlUnchanged": true,
+    "errors": []
+  },
+  "paymentStartOnlyHtmlChange": true,
+  "paymentEditTest": {
+    "cases": [
+      {
+        "platform": "android",
+        "lang": "tr",
+        "case": "past-start",
+        "normalizedStart": "next",
+        "due": "2027-01-28",
+        "persistenceVerified": true
+      },
+      {
+        "platform": "android",
+        "lang": "tr",
+        "case": "current-start",
+        "normalizedStart": "next",
+        "due": "2027-01-28",
+        "persistenceVerified": true
+      },
+      {
+        "platform": "android",
+        "lang": "tr",
+        "case": "nearest",
+        "normalizedStart": "next",
+        "due": "2027-01-28",
+        "persistenceVerified": true
+      },
+      {
+        "platform": "android",
+        "lang": "tr",
+        "case": "future-start",
+        "normalizedStart": "2027-02",
+        "due": "2027-02-28",
+        "persistenceVerified": true
+      },
+      {
+        "platform": "android",
+        "lang": "tr",
+        "case": "far-future",
+        "normalizedStart": "2027-12",
+        "due": "2027-12-28",
+        "persistenceVerified": true
+      },
+      {
+        "platform": "android",
+        "lang": "tr",
+        "case": "passed-day",
+        "normalizedStart": "next",
+        "due": "2027-02-01",
+        "persistenceVerified": true
+      },
+      {
+        "platform": "android",
+        "lang": "tr",
+        "case": "future-end",
+        "normalizedStart": "next",
+        "due": "2027-01-28",
+        "persistenceVerified": true
+      },
+      {
+        "platform": "android",
+        "lang": "en",
+        "case": "past-start",
+        "normalizedStart": "next",
+        "due": "2027-01-28",
+        "persistenceVerified": true
+      },
+      {
+        "platform": "android",
+        "lang": "en",
+        "case": "current-start",
+        "normalizedStart": "next",
+        "due": "2027-01-28",
+        "persistenceVerified": true
+      },
+      {
+        "platform": "android",
+        "lang": "en",
+        "case": "nearest",
+        "normalizedStart": "next",
+        "due": "2027-01-28",
+        "persistenceVerified": true
+      },
+      {
+        "platform": "android",
+        "lang": "en",
+        "case": "future-start",
+        "normalizedStart": "2027-02",
+        "due": "2027-02-28",
+        "persistenceVerified": true
+      },
+      {
+        "platform": "android",
+        "lang": "en",
+        "case": "far-future",
+        "normalizedStart": "2027-12",
+        "due": "2027-12-28",
+        "persistenceVerified": true
+      },
+      {
+        "platform": "android",
+        "lang": "en",
+        "case": "passed-day",
+        "normalizedStart": "next",
+        "due": "2027-02-01",
+        "persistenceVerified": true
+      },
+      {
+        "platform": "android",
+        "lang": "en",
+        "case": "future-end",
+        "normalizedStart": "next",
+        "due": "2027-01-28",
+        "persistenceVerified": true
+      },
+      {
+        "platform": "android",
+        "case": "month-rollover"
+      },
+      {
+        "platform": "android",
+        "case": "annual-preserved"
+      },
+      {
+        "platform": "android",
+        "case": "cancel-keeps-original"
+      },
+      {
+        "platform": "android",
+        "case": "new-payment"
+      },
+      {
+        "platform": "ios",
+        "lang": "tr",
+        "case": "past-start",
+        "normalizedStart": "next",
+        "due": "2027-01-28",
+        "persistenceVerified": true
+      },
+      {
+        "platform": "ios",
+        "lang": "tr",
+        "case": "current-start",
+        "normalizedStart": "next",
+        "due": "2027-01-28",
+        "persistenceVerified": true
+      },
+      {
+        "platform": "ios",
+        "lang": "tr",
+        "case": "nearest",
+        "normalizedStart": "next",
+        "due": "2027-01-28",
+        "persistenceVerified": true
+      },
+      {
+        "platform": "ios",
+        "lang": "tr",
+        "case": "future-start",
+        "normalizedStart": "2027-02",
+        "due": "2027-02-28",
+        "persistenceVerified": true
+      },
+      {
+        "platform": "ios",
+        "lang": "tr",
+        "case": "far-future",
+        "normalizedStart": "2027-12",
+        "due": "2027-12-28",
+        "persistenceVerified": true
+      },
+      {
+        "platform": "ios",
+        "lang": "tr",
+        "case": "passed-day",
+        "normalizedStart": "next",
+        "due": "2027-02-01",
+        "persistenceVerified": true
+      },
+      {
+        "platform": "ios",
+        "lang": "tr",
+        "case": "future-end",
+        "normalizedStart": "next",
+        "due": "2027-01-28",
+        "persistenceVerified": true
+      },
+      {
+        "platform": "ios",
+        "lang": "en",
+        "case": "past-start",
+        "normalizedStart": "next",
+        "due": "2027-01-28",
+        "persistenceVerified": true
+      },
+      {
+        "platform": "ios",
+        "lang": "en",
+        "case": "current-start",
+        "normalizedStart": "next",
+        "due": "2027-01-28",
+        "persistenceVerified": true
+      },
+      {
+        "platform": "ios",
+        "lang": "en",
+        "case": "nearest",
+        "normalizedStart": "next",
+        "due": "2027-01-28",
+        "persistenceVerified": true
+      },
+      {
+        "platform": "ios",
+        "lang": "en",
+        "case": "future-start",
+        "normalizedStart": "2027-02",
+        "due": "2027-02-28",
+        "persistenceVerified": true
+      },
+      {
+        "platform": "ios",
+        "lang": "en",
+        "case": "far-future",
+        "normalizedStart": "2027-12",
+        "due": "2027-12-28",
+        "persistenceVerified": true
+      },
+      {
+        "platform": "ios",
+        "lang": "en",
+        "case": "passed-day",
+        "normalizedStart": "next",
+        "due": "2027-02-01",
+        "persistenceVerified": true
+      },
+      {
+        "platform": "ios",
+        "lang": "en",
+        "case": "future-end",
+        "normalizedStart": "next",
+        "due": "2027-01-28",
+        "persistenceVerified": true
+      },
+      {
+        "platform": "ios",
+        "case": "month-rollover"
+      },
+      {
+        "platform": "ios",
+        "case": "annual-preserved"
+      },
+      {
+        "platform": "ios",
+        "case": "cancel-keeps-original"
+      },
+      {
+        "platform": "ios",
+        "case": "new-payment"
+      }
+    ],
     "errors": []
   }
 }
